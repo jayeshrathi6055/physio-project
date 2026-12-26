@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en-IN" class="h-full scroll-smooth antialiased">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}{{ doctor.name }} · {{ doctor.title }}{% endblock %} | {{ site.name }}</title>
+    <meta name="description" content="{% block meta_description %}Book a consultation with {{ doctor.name }}. {{ site.tagline }}{% endblock %}">
+
+    {# Tailwind via CDN keeps this project build-free. Swap for a compiled stylesheet in production. #}
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="{{ url_for('static', path='js/tailwind.config.js') }}"></script>
+    <link rel="stylesheet" href="{{ url_for('static', path='css/styles.css') }}">
+    {% block head_extra %}{% endblock %}
+</head>
+<body class="flex min-h-full flex-col bg-slate-50 text-slate-800">
+
+    <a href="#main-content"
+       class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-2 focus:z-[60] focus:rounded-xl focus:bg-white focus:p-3 focus:text-teal-700">
+        Skip to content
+    </a>
+
+    {# ───────────── Navbar ───────────── #}
+    <header class="sticky top-0 z-50 w-full border-b border-white/10 bg-navy-900/90 text-white backdrop-blur">
+        <nav class="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:h-20 sm:px-6 lg:px-8"
+             aria-label="Main">
+            <a href="{{ url_for('home') }}" class="flex items-center gap-2.5 font-bold tracking-tight"
+               aria-label="{{ site.name }} home">
+                <span class="grid size-10 place-items-center rounded-xl bg-gradient-to-br from-teal-400 to-teal-600 text-navy-900">
+                    <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg>
+                </span>
+                <span class="text-lg sm:text-xl">{{ site.name }}</span>
+            </a>
+
+            <div class="hidden items-center gap-1 lg:flex">
+                {% for link in site.nav_links %}
+                    {% set is_active = (active_page | default('')) == link.key %}
+                    <a href="{{ link.href }}"
+                       {% if is_active %}aria-current="page"{% endif %}
+                       class="relative rounded-lg px-3 py-2 text-sm font-medium transition-colors {{ 'text-white' if is_active else 'text-slate-300 hover:text-white' }}">
+                        {{ link.label }}
+                        <span aria-hidden="true"
+                              class="absolute inset-x-3 -bottom-0.5 h-0.5 rounded-full bg-accent transition-transform duration-200 {{ 'scale-x-100' if is_active else 'scale-x-0' }}"></span>
+                    </a>
+                {% endfor %}
+            </div>
+
+            <div class="flex shrink-0 items-center gap-2">
+                <a href="/login"
+                   class="hidden h-11 items-center rounded-xl px-5 text-sm font-semibold text-slate-200 transition hover:bg-white/10 lg:inline-flex">
+                    Patient Login
+                </a>
+                <a href="/book"
+                   class="hidden h-11 items-center rounded-full bg-teal-500 px-6 text-sm font-bold text-white shadow-glow transition hover:-translate-y-0.5 hover:bg-teal-600 md:inline-flex">
+                    Get appointment
+                </a>
+                <button type="button" id="mobile-nav-toggle"
+                        class="grid size-11 place-items-center rounded-xl hover:bg-white/10 lg:hidden"
+                        aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav">
+                    <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+                </button>
+            </div>
+        </nav>
+
+        {# Mobile menu #}
+        <div id="mobile-nav" class="hidden border-t border-white/10 bg-navy-900 lg:hidden">
+            <div class="mx-auto flex max-w-7xl flex-col gap-1 px-4 py-4 sm:px-6">
+                {% for link in site.nav_links %}
+                    {% set is_active = (active_page | default('')) == link.key %}
+                    <a href="{{ link.href }}"
+                       class="rounded-lg px-3 py-3 text-base font-medium {{ 'bg-white/10 text-white' if is_active else 'text-slate-300 hover:bg-white/5 hover:text-white' }}">
+                        {{ link.label }}
+                    </a>
+                {% endfor %}
+                <a href="/login" class="rounded-lg px-3 py-3 text-base font-medium text-slate-300 hover:bg-white/5 hover:text-white">Patient Login</a>
+                <a href="/book" class="mt-2 inline-flex h-12 items-center justify-center rounded-full bg-teal-500 text-base font-bold text-white hover:bg-teal-600">
+                    Get appointment
+                </a>
+            </div>
+        </div>
+    </header>
+
+    {# ───────────── Page content (differs per page) ───────────── #}
+    <main id="main-content" class="flex-1">
+        {% block content %}{% endblock %}
+    </main>
+
+    {# ───────────── Footer ───────────── #}
+    <footer id="contact" class="scroll-mt-20 border-t border-white/10 bg-navy-900 text-white">
+        <div class="mx-auto w-full max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-16">
+            <div class="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1.1fr]">
+                <div>
+                    <a href="{{ url_for('home') }}" class="inline-flex items-center gap-2.5 font-bold tracking-tight">
+                        <span class="grid size-9 place-items-center rounded-xl bg-gradient-to-br from-teal-400 to-teal-600 text-navy-900">
+                            <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg>
+                        </span>
+                        <span class="text-lg">{{ site.name }}</span>
+                    </a>
+                    <div class="mt-5">
+                        <p class="text-sm font-semibold">{{ doctor.name }} ({{ doctor.title }})</p>
+                        <p class="mt-1 text-sm text-slate-400">{{ doctor.headline }}</p>
+                    </div>
+                    <p class="mt-4 max-w-xs text-sm text-slate-400">{{ site.tagline }}</p>
+                    <p class="mt-4 inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-sm font-medium">
+                        <span aria-hidden="true" class="text-teal-400">★</span>
+                        Rated {{ site.rating }} · {{ site.review_count }} patient reviews
+                    </p>
+                </div>
+
+                <nav aria-label="Quick links">
+                    <h3 class="text-sm font-semibold">Quick Links</h3>
+                    <ul class="mt-4 space-y-2.5 text-sm text-slate-400">
+                        <li><a class="transition-colors hover:text-white" href="/about">About</a></li>
+                        <li><a class="transition-colors hover:text-white" href="/services">Treatments</a></li>
+                        <li><a class="transition-colors hover:text-white" href="/portal">Patient Zone</a></li>
+                        <li><a class="transition-colors hover:text-white" href="/blog">Blog</a></li>
+                    </ul>
+                </nav>
+
+                <nav aria-label="Our services">
+                    <h3 class="text-sm font-semibold">Our Services</h3>
+                    <ul class="mt-4 space-y-2.5 text-sm text-slate-400">
+                        {% for s in specialties[:3] %}
+                            <li><a class="transition-colors hover:text-white" href="{{ s.href }}">{{ s.title }}</a></li>
+                        {% endfor %}
+                        <li><a class="transition-colors hover:text-white" href="/online-consultation">Online Consultation</a></li>
+                    </ul>
+                </nav>
+
+                <div>
+                    <h3 class="text-sm font-semibold">Contact Us</h3>
+                    <address class="mt-4 space-y-3 text-sm not-italic text-slate-400">
+                        <span class="flex items-start gap-2.5">
+                            <svg class="mt-0.5 size-4 shrink-0 text-teal-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                            <span>{{ site.address }}</span>
+                        </span>
+                        <span class="flex items-center gap-2.5">
+                            <svg class="size-4 shrink-0 text-teal-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
+                            <a href="tel:{{ site.phone_href }}" class="transition-colors hover:text-white">{{ site.phone }}</a>
+                        </span>
+                        <span class="flex items-center gap-2.5">
+                            <svg class="size-4 shrink-0 text-teal-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+                            <a href="mailto:{{ site.email }}" class="transition-colors hover:text-white">{{ site.email }}</a>
+                        </span>
+                    </address>
+                </div>
+            </div>
+        </div>
+
+        <div class="border-t border-white/10">
+            <div class="mx-auto flex w-full max-w-7xl flex-col gap-3 px-4 py-5 text-xs text-slate-400 sm:px-6 lg:px-8">
+                <nav aria-label="Legal" class="flex flex-wrap items-center gap-x-4 gap-y-1.5">
+                    {% for link in site.legal_links %}
+                        <a class="transition-colors hover:text-white" href="{{ link.href }}">{{ link.label }}</a>
+                    {% endfor %}
+                    <a class="transition-colors hover:text-white" href="/contact">Contact Us</a>
+                </nav>
+                <p class="border-t border-white/10 pt-3">© {{ now_year | default(2026) }} {{ site.name }}. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    {# Floating booking button (desktop) #}
+    <a href="/book" aria-label="Get appointment"
+       class="fixed bottom-6 right-6 z-40 hidden items-center gap-2 rounded-full bg-teal-600 px-5 py-3.5 text-sm font-bold text-white shadow-lift transition hover:-translate-y-0.5 hover:brightness-110 md:flex">
+        Get appointment
+    </a>
+
+    {# Booking dock (mobile) #}
+    <div class="fixed inset-x-3 bottom-3 z-40 grid grid-cols-[3rem_1fr] items-center gap-2 rounded-full border border-white/10 bg-navy-900/95 p-2 shadow-lift backdrop-blur md:hidden">
+        <a href="https://wa.me/{{ site.whatsapp }}" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp"
+           class="grid size-12 place-items-center rounded-full border border-white/20 text-teal-400">
+            <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.5A8.4 8.4 0 1 1 21 11.5z"/></svg>
+        </a>
+        <a href="/book" class="flex h-12 items-center justify-center rounded-full bg-teal-500 text-sm font-bold text-navy-900 hover:brightness-110">
+            Get appointment
+        </a>
+    </div>
+
+    <script src="{{ url_for('static', path='js/main.js') }}"></script>
+    {% block scripts_extra %}{% endblock %}
+</body>
+</html>

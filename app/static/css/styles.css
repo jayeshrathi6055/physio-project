@@ -1,0 +1,29 @@
+/* Custom styles that Tailwind utility classes don't cover. */
+
+.eyebrow {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #14b8a6;
+}
+
+.glow-teal {
+    background: radial-gradient(closest-side, rgba(45, 212, 191, 0.35), transparent);
+    border-radius: 9999px;
+}
+
+.glass {
+    background: rgba(15, 42, 74, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(12px);
+}
+
+/* Hide the default disclosure marker on FAQ <details> */
+details > summary {
+    list-style: none;
+}
+
+details > summary::-webkit-details-marker {
+    display: none;
+}

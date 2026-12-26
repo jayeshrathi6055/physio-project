@@ -1,0 +1,311 @@
+{% extends "base.html" %}
+
+{% block title %}{{ doctor.name }} · {{ doctor.title }}{% endblock %}
+
+{% block content %}
+
+{# Reusable doctor portrait: photo if configured, initials placeholder otherwise #}
+{% macro portrait(aspect="aspect-[3/4]") %}
+    <div class="relative overflow-hidden rounded-3xl border border-white/15 bg-gradient-to-br from-navy-800 via-navy-900 to-navy-800 shadow-lift {{ aspect }}">
+        <div class="glow-teal absolute left-1/2 top-1/3 h-72 w-72 -translate-x-1/2 -translate-y-1/2"></div>
+        {% if doctor.photo %}
+            <img src="{{ url_for('static', path=doctor.photo) }}" alt="{{ doctor.name }}" class="absolute inset-0 h-full w-full object-cover object-top">
+        {% else %}
+            <div class="absolute inset-0 grid place-items-center text-7xl font-extrabold tracking-tight text-teal-300/80">{{ doctor.initials }}</div>
+        {% endif %}
+        <p class="absolute left-4 top-4 rounded-full bg-navy-900/70 px-3.5 py-1.5 text-xs font-semibold text-white backdrop-blur sm:text-sm">
+            {{ doctor.name }}, {{ doctor.title }}
+        </p>
+    </div>
+{% endmacro %}
+
+{# ───────────── Hero ───────────── #}
+<section class="relative overflow-hidden bg-navy-900 text-white" aria-labelledby="hero-title">
+    <div class="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-10 px-4 pb-24 pt-10 sm:px-6 sm:pb-28 sm:pt-12 lg:grid-cols-2 lg:gap-12 lg:px-8 lg:pb-32 lg:pt-20">
+        <div class="flex flex-col">
+            <span class="eyebrow inline-flex items-center gap-2 self-start rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 !text-teal-300">
+                {{ doctor.name }} ({{ doctor.title }})
+            </span>
+            <h1 id="hero-title" class="mt-4 text-balance text-4xl font-extrabold leading-[1.12] tracking-tight sm:text-5xl lg:text-6xl">
+                Expert Care for Your Health. Better Movement, <span class="text-accent">Better Life.</span>
+            </h1>
+            <p class="mt-5 max-w-xl text-pretty text-base leading-relaxed text-slate-300 sm:text-lg">
+                Have pain or a movement concern? Talk directly with {{ doctor.name }} about what you’re feeling
+                and take an informed next step towards moving better.
+            </p>
+
+            <dl class="mt-7 grid max-w-md grid-cols-3 gap-3">
+                <div class="glass rounded-2xl p-3 sm:p-4">
+                    <dt class="text-base font-extrabold text-accent sm:text-2xl">Expert</dt>
+                    <dd class="mt-0.5 text-[11px] text-slate-300 sm:text-xs">Focused care</dd>
+                </div>
+                <div class="glass rounded-2xl p-3 sm:p-4">
+                    <dt class="text-base font-extrabold text-accent sm:text-2xl">1:1</dt>
+                    <dd class="mt-0.5 text-[11px] text-slate-300 sm:text-xs">With the doctor</dd>
+                </div>
+                <div class="glass rounded-2xl p-3 sm:p-4">
+                    <dt class="text-base font-extrabold text-accent sm:text-2xl">Online</dt>
+                    <dd class="mt-0.5 text-[11px] text-slate-300 sm:text-xs">Join from home</dd>
+                </div>
+            </dl>
+
+            <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+                <a href="/book"
+                   class="inline-flex h-14 w-full items-center justify-center rounded-full bg-accent px-7 text-base font-semibold text-navy-900 shadow-glow transition hover:-translate-y-0.5 hover:brightness-105 sm:w-auto">
+                    Get appointment
+                </a>
+                <a href="https://wa.me/{{ site.whatsapp }}?text=Hi%2C%20I%27d%20like%20to%20book%20an%20appointment." target="_blank" rel="noopener noreferrer"
+                   class="inline-flex h-14 items-center justify-center gap-2 rounded-full border border-white/25 px-6 text-sm font-semibold text-white transition hover:bg-white/10">
+                    Ask on WhatsApp
+                </a>
+            </div>
+
+            <div class="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-slate-300">
+                <span>{{ site.city }}</span>
+                <span aria-hidden="true" class="text-white/30">·</span>
+                <span>{{ site.hours }}</span>
+                <span aria-hidden="true" class="hidden text-white/30 sm:inline">·</span>
+                <a href="tel:{{ site.phone_href }}" class="hidden transition-colors hover:text-white sm:inline">{{ site.phone }}</a>
+            </div>
+        </div>
+
+        <div class="relative">
+            <div class="relative mx-auto max-w-sm lg:max-w-none">
+                <div class="glow-teal absolute -inset-6 -z-0 opacity-80" aria-hidden="true"></div>
+                <div class="relative">{{ portrait("aspect-[4/5] lg:aspect-[3/4]") }}</div>
+
+                <div class="glass mt-4 w-full rounded-3xl p-4 shadow-lift lg:absolute lg:-bottom-10 lg:-left-6 lg:mt-0 lg:w-[19rem] xl:-left-10">
+                    <div class="border-b border-white/10 pb-3">
+                        <p class="text-sm font-semibold leading-tight">Online Consultation</p>
+                        <p class="mt-1 flex items-center gap-1.5 text-xs text-accent">
+                            <span class="size-1.5 rounded-full bg-accent" aria-hidden="true"></span>
+                            Personal attention. Wherever you are.
+                        </p>
+                    </div>
+                    <ul class="space-y-2.5 py-3.5 text-sm">
+                        <li><span class="block font-semibold">Video Consultation</span><span class="block text-xs text-slate-300">Talk to {{ doctor.short_name }}</span></li>
+                        <li><span class="block font-semibold">Upload Reports</span><span class="block text-xs text-slate-300">Share your MRI / X-ray</span></li>
+                        <li><span class="block font-semibold">Personal attention</span><span class="block text-xs text-slate-300">One-to-one with your doctor</span></li>
+                    </ul>
+                    <a href="/book"
+                       class="inline-flex h-12 w-full items-center justify-center rounded-xl bg-accent text-sm font-semibold text-navy-900 shadow-glow transition hover:brightness-105">
+                        Get appointment
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{# ───────────── Highlights strip ───────────── #}
+<div class="relative z-10 mx-auto -mt-10 w-full max-w-7xl px-4 sm:-mt-12 sm:px-6 lg:mt-0 lg:-translate-y-8 lg:px-8">
+    <ul class="grid grid-cols-2 gap-2.5 md:grid-cols-3 md:gap-4 lg:grid-cols-6">
+        {% for h in highlights %}
+            <li class="flex min-w-0 flex-col items-start rounded-2xl border border-slate-200 bg-white p-3.5 text-left shadow-soft md:items-center md:p-5 md:text-center">
+                <span class="flex size-9 items-center justify-center rounded-full bg-teal-50 text-sm font-bold text-teal-600 md:size-12 md:text-base">{{ loop.index }}</span>
+                <h3 class="mt-2.5 text-[13px] font-bold text-slate-900 md:mt-4 md:text-base">{{ h.title }}</h3>
+                <p class="mt-1 text-xs text-slate-500 md:text-sm">{{ h.blurb }}</p>
+            </li>
+        {% endfor %}
+    </ul>
+</div>
+
+{# ───────────── Specialties ───────────── #}
+<section id="specialties" class="py-12 sm:py-20 lg:py-24">
+    <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="mx-auto max-w-2xl text-center">
+            <p class="eyebrow">Our Specialties</p>
+            <h2 class="mt-3 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">How We Can <span class="text-teal-500">Help You</span></h2>
+            <p class="mx-auto mt-4 max-w-prose text-slate-500">We treat the root cause of your pain and help you get back to your active life.</p>
+        </div>
+
+        <div class="mt-10 grid gap-4 sm:mt-12 sm:grid-cols-2 lg:grid-cols-3">
+            {% for s in specialties %}
+                <a href="{{ s.href }}"
+                   class="group flex items-start gap-4 rounded-2xl border border-slate-200 bg-white p-5 transition hover:-translate-y-0.5 hover:shadow-lift focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">
+                    <span class="grid size-11 shrink-0 place-items-center rounded-2xl bg-teal-50 font-mono text-sm font-bold text-teal-600">{{ '%02d' % loop.index }}</span>
+                    <span class="min-w-0 flex-1">
+                        <span class="block text-base font-semibold tracking-tight text-slate-900">{{ s.title }}</span>
+                        <span class="mt-1 block text-sm leading-snug text-slate-500">{{ s.blurb }}</span>
+                        <span class="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-teal-600 transition-all group-hover:gap-2">Learn more <span aria-hidden="true">→</span></span>
+                    </span>
+                </a>
+            {% endfor %}
+        </div>
+
+        <div class="mt-8 text-center">
+            <a href="/services" class="inline-flex items-center gap-1.5 text-sm font-semibold text-teal-600 transition-all hover:gap-2.5">View All Treatments <span aria-hidden="true">→</span></a>
+        </div>
+
+        {# Recovery journey #}
+        <div class="mt-12 rounded-3xl bg-navy-900 p-6 text-white sm:mt-14 sm:p-8 lg:p-10">
+            <h3 class="text-xl font-bold tracking-tight sm:text-2xl">Your Recovery Journey, Simplified</h3>
+            <p class="mt-2 text-sm text-slate-300 sm:text-base">From your first conversation to a clearer next step.</p>
+            <ol class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+                {% for step in journey %}
+                    <li class="flex gap-3.5 lg:flex-col lg:gap-4">
+                        <span class="grid size-10 shrink-0 place-items-center rounded-full bg-teal-500 text-sm font-bold lg:size-11">{{ loop.index }}</span>
+                        <div class="min-w-0">
+                            <p class="text-sm font-semibold sm:text-base">{{ step.title }}</p>
+                            <p class="mt-1 text-sm leading-snug text-slate-300">{{ step.blurb }}</p>
+                        </div>
+                    </li>
+                {% endfor %}
+            </ol>
+            <a href="/login" class="mt-8 flex items-center gap-4 rounded-2xl border border-white/15 bg-navy-800/60 p-4 transition-colors hover:border-accent/40">
+                <div class="min-w-0 flex-1">
+                    <p class="text-sm font-semibold">Track everything in Patient Zone</p>
+                    <p class="mt-0.5 text-sm text-slate-300">Appointments, uploaded reports and your care records — together in your Patient Zone.</p>
+                </div>
+                <span aria-hidden="true" class="text-accent">→</span>
+            </a>
+        </div>
+    </div>
+</section>
+
+{# ───────────── Meet the doctor ───────────── #}
+<section id="about" class="bg-navy-900 py-12 text-white sm:py-20 lg:py-24">
+    <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="grid items-center gap-10 lg:grid-cols-[minmax(0,22rem)_1fr] lg:gap-14">
+            <div class="mx-auto w-full max-w-[13rem] sm:max-w-sm lg:mx-0">
+                {{ portrait("aspect-[4/5]") }}
+            </div>
+            <div>
+                <p class="eyebrow !text-teal-300">Meet your doctor</p>
+                <h2 class="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">
+                    {{ doctor.name }} <span class="text-slate-400">({{ doctor.title }})</span>
+                </h2>
+                <p class="mt-2 text-base font-medium text-accent">{{ doctor.headline }} · {{ doctor.credentials }}</p>
+                <p class="mt-5 max-w-2xl text-slate-300">{{ doctor.bio }}</p>
+                <ul class="mt-7 flex flex-wrap gap-2.5">
+                    {% for badge in doctor.badges %}
+                        <li class="inline-flex items-center rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-sm font-medium backdrop-blur">{{ badge }}</li>
+                    {% endfor %}
+                </ul>
+                <a href="/about" class="mt-7 inline-flex items-center gap-1.5 text-sm font-semibold text-accent underline-offset-4 transition-colors hover:text-teal-300 hover:underline">
+                    More about {{ doctor.short_name }} <span aria-hidden="true">→</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+{# ───────────── Testimonials & stats ───────────── #}
+<section class="border-y border-slate-200 bg-white py-12 sm:py-20 lg:py-24">
+    <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="mx-auto max-w-2xl text-center">
+            <p class="eyebrow">Patient Stories</p>
+            <h2 class="mt-3 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">Trusted By <span class="text-teal-500">Thousands</span></h2>
+            <p class="mx-auto mt-4 max-w-prose text-slate-500">Years of evidence-based care, measured in real recoveries — not just appointments.</p>
+        </div>
+
+        <dl class="mx-auto mt-10 grid max-w-3xl grid-cols-2 gap-4 sm:grid-cols-4">
+            <div class="rounded-2xl bg-slate-50 p-5 text-center"><dd class="text-2xl font-bold text-slate-900">{{ doctor.patients }}</dd><dt class="mt-1 text-sm text-slate-500">Patients Treated</dt></div>
+            <div class="rounded-2xl bg-slate-50 p-5 text-center"><dd class="text-2xl font-bold text-slate-900">{{ doctor.years }}</dd><dt class="mt-1 text-sm text-slate-500">Years Experience</dt></div>
+            <div class="rounded-2xl bg-slate-50 p-5 text-center"><dd class="text-2xl font-bold text-slate-900">{{ site.rating }}/5</dd><dt class="mt-1 text-sm text-slate-500">Google Rating</dt></div>
+            <div class="rounded-2xl bg-slate-50 p-5 text-center"><dd class="text-2xl font-bold text-slate-900">{{ site.review_count }}</dd><dt class="mt-1 text-sm text-slate-500">Reviews</dt></div>
+        </dl>
+
+        <div class="mt-10 grid gap-6 md:grid-cols-3">
+            {% for t in testimonials %}
+                <figure class="flex h-full flex-col rounded-3xl border border-slate-200 bg-white p-6 shadow-soft">
+                    <div class="flex items-center gap-0.5 text-amber-400" role="img" aria-label="5 out of 5 stars">★★★★★</div>
+                    <blockquote class="mt-4 flex-1 text-pretty leading-relaxed text-slate-800">“{{ t.quote }}”</blockquote>
+                    <figcaption class="mt-6 flex flex-wrap items-center gap-x-2 gap-y-1">
+                        <cite class="font-semibold not-italic text-slate-900">{{ t.name }}</cite>
+                        <span class="text-sm text-slate-500">{{ t.place }}</span>
+                        <span class="rounded-full bg-teal-50 px-2.5 py-0.5 text-xs font-medium text-teal-700">{{ t.tag }}</span>
+                    </figcaption>
+                </figure>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+{# ───────────── How it works ───────────── #}
+<section id="how" class="scroll-mt-20 py-12 sm:py-20 lg:py-24">
+    <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="mx-auto max-w-2xl text-center">
+            <p class="eyebrow">Simple process</p>
+            <h2 class="mt-3 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">How It <span class="text-teal-500">Works</span></h2>
+            <p class="mx-auto mt-4 max-w-prose text-slate-500">From symptom to slot in three guided steps — no phone tag, no paperwork.</p>
+        </div>
+        <div class="relative mt-14 grid gap-6 md:grid-cols-3">
+            {% for step in how_it_works %}
+                <div class="relative h-full rounded-3xl border border-slate-200 bg-white p-7 shadow-soft">
+                    <span class="absolute right-6 top-6 text-5xl font-black tabular-nums text-navy-100">{{ loop.index }}</span>
+                    <span class="relative grid size-14 place-items-center rounded-2xl bg-gradient-to-br from-teal-400 to-teal-600 text-xl font-bold text-white shadow-lift">{{ loop.index }}</span>
+                    <h3 class="mt-6 text-lg font-semibold tracking-tight text-slate-900">{{ step.title }}</h3>
+                    <p class="mt-2 text-sm text-slate-500">{{ step.blurb }}</p>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+{# ───────────── Online consultation CTA ───────────── #}
+<section aria-labelledby="online-cta-heading" class="pb-12 sm:pb-20 lg:pb-24">
+    <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="relative overflow-hidden rounded-3xl bg-[#153e35] px-6 py-12 shadow-lift sm:px-10 lg:px-14 lg:py-16">
+            <div aria-hidden="true" class="glow-teal pointer-events-none absolute -right-24 -top-24 h-72 w-72 opacity-40"></div>
+            <div class="relative max-w-2xl">
+                <p class="text-sm font-semibold uppercase tracking-[0.18em] text-white/90">Anywhere in India &amp; abroad</p>
+                <h2 id="online-cta-heading" class="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl">Get Expert Care From Your Home.</h2>
+                <ul class="mt-7 grid gap-3 text-sm text-white/90 sm:grid-cols-2 sm:text-base">
+                    <li class="flex gap-2"><span aria-hidden="true" class="text-accent">✓</span>One-to-one with {{ doctor.name }}</li>
+                    <li class="flex gap-2"><span aria-hidden="true" class="text-accent">✓</span>Join from the comfort of home</li>
+                    <li class="flex gap-2"><span aria-hidden="true" class="text-accent">✓</span>Discuss your symptoms and questions</li>
+                    <li class="flex gap-2"><span aria-hidden="true" class="text-accent">✓</span>Understand your next steps</li>
+                </ul>
+                <div class="mt-8 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
+                    <a href="/book" class="inline-flex h-12 items-center rounded-full bg-white px-7 text-base font-semibold text-navy-900 shadow-glow transition hover:-translate-y-0.5">Get appointment →</a>
+                    <a href="https://wa.me/{{ site.whatsapp }}" target="_blank" rel="noopener noreferrer" class="inline-flex h-12 items-center rounded-xl px-7 text-base font-semibold text-white transition hover:bg-white/10">Ask on WhatsApp</a>
+                </div>
+            </div>
+            <div class="relative mt-12 grid gap-6 border-t border-white/15 pt-10 sm:grid-cols-3">
+                <div><p class="font-semibold text-white">Easy Booking</p><p class="mt-0.5 text-sm text-white/80">Choose an available time</p></div>
+                <div><p class="font-semibold text-white">Secure &amp; Private</p><p class="mt-0.5 text-sm text-white/80">One-to-one video appointment</p></div>
+                <div><p class="font-semibold text-white">Care From Anywhere</p><p class="mt-0.5 text-sm text-white/80">For India and international patients</p></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{# ───────────── FAQ ───────────── #}
+<section id="faq" class="scroll-mt-20 pb-12 sm:pb-20 lg:pb-24">
+    <div class="mx-auto w-full max-w-3xl px-4 sm:px-6 lg:px-8">
+        <div class="mx-auto max-w-2xl text-center">
+            <p class="eyebrow">FAQ</p>
+            <h2 class="mt-3 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">Frequently Asked Questions</h2>
+        </div>
+        <div class="mt-10 divide-y divide-slate-200 overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-soft">
+            {% for item in faqs %}
+                <details name="faq" class="group">
+                    <summary class="flex cursor-pointer items-center justify-between gap-4 px-5 py-5 text-left font-medium text-slate-900 transition-colors hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500/50 sm:px-6">
+                        <span>{{ item.q }}</span>
+                        <span aria-hidden="true" class="flex size-8 shrink-0 items-center justify-center rounded-full bg-teal-500/10 text-teal-600 transition-transform duration-200 group-open:rotate-180">▾</span>
+                    </summary>
+                    <div class="px-5 pb-5 text-sm leading-relaxed text-slate-500 sm:px-6 sm:text-base">{{ item.a }}</div>
+                </details>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+{# ───────────── Closing CTA ───────────── #}
+<section aria-labelledby="closing-cta-heading" class="pb-24 sm:pb-20 lg:pb-24">
+    <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="relative overflow-hidden rounded-3xl bg-[#153e35] px-6 py-10 text-center shadow-lift sm:px-10 sm:py-12">
+            <div aria-hidden="true" class="glow-teal pointer-events-none absolute -left-20 -top-24 h-64 w-64 opacity-40"></div>
+            <h2 id="closing-cta-heading" class="relative text-2xl font-bold tracking-tight text-white sm:text-3xl">Ready to talk about your next step?</h2>
+            <p class="relative mx-auto mt-2 max-w-md text-white/85">Book a consult with {{ doctor.name }}, request a clinic visit, or ask on WhatsApp first.</p>
+            <div class="relative mt-7 flex flex-wrap items-center justify-center gap-3">
+                <a href="/book" class="inline-flex h-12 items-center rounded-full bg-white px-7 text-base font-semibold text-navy-900 shadow-lift transition hover:-translate-y-0.5">Get appointment</a>
+                <a href="/clinic-visit" class="inline-flex h-12 items-center rounded-full border border-white/30 px-7 text-base font-semibold text-white transition hover:bg-white/10">Clinic visit</a>
+                <a href="https://wa.me/{{ site.whatsapp }}" target="_blank" rel="noopener noreferrer" class="inline-flex h-12 items-center rounded-full px-7 text-base font-semibold text-white transition hover:bg-white/10">Ask on WhatsApp</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

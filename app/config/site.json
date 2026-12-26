@@ -1,0 +1,222 @@
+{
+  "site": {
+    "name": "Your Clinic Name",
+    "tagline": "Modern care, booked in seconds.",
+    "city": "Your City",
+    "hours": "Mon–Sat 10AM–7PM",
+    "phone": "+91 00000 00000",
+    "phone_href": "+910000000000",
+    "whatsapp": "910000000000",
+    "email": "hello@example.com",
+    "address": "Clinic address line, City, State, PIN",
+    "rating": "4.9",
+    "review_count": "250+",
+    "nav_links": [
+      {
+        "key": "home",
+        "label": "Home",
+        "href": "/"
+      },
+      {
+        "key": "about",
+        "label": "About",
+        "href": "/about"
+      },
+      {
+        "key": "services",
+        "label": "Treatments",
+        "href": "/services"
+      },
+      {
+        "key": "online",
+        "label": "Online Consultation",
+        "href": "/online-consultation"
+      },
+      {
+        "key": "blog",
+        "label": "Blog",
+        "href": "/blog"
+      },
+      {
+        "key": "contact",
+        "label": "Contact",
+        "href": "/contact"
+      }
+    ],
+    "legal_links": [
+      {
+        "label": "Privacy Policy",
+        "href": "/privacy"
+      },
+      {
+        "label": "Terms & Conditions",
+        "href": "/terms"
+      },
+      {
+        "label": "Cancellation & Refunds",
+        "href": "/refunds"
+      },
+      {
+        "label": "Disclaimer",
+        "href": "/medical-disclaimer"
+      },
+      {
+        "label": "Telemedicine Consent",
+        "href": "/telemedicine-consent"
+      }
+    ]
+  },
+  "doctor": {
+    "name": "Dr. Komal Sharda",
+    "short_name": "Dr. Komal",
+    "initials": "KS",
+    "title": "Physiotherapist",
+    "credentials": "BPT, MPT",
+    "headline": "Spine & Pain Expert",
+    "years": "10+",
+    "patients": "Thousands",
+    "photo": "images/komal_photo.jpg",
+    "bio": "Add a short, warm introduction here: how long you have practised, the conditions you treat, and your approach to care.",
+    "badges": [
+      "BPT, MPT",
+      "10+ years",
+      "1:1 consultations"
+    ]
+  },
+  "specialties": [
+    {
+      "title": "Slip Disc / Disc Herniation",
+      "blurb": "Non-surgical treatment for slip disc & nerve compression",
+      "href": "/services/slip-disc"
+    },
+    {
+      "title": "Sciatica Pain",
+      "blurb": "Relief from nerve pain, tingling & radiating pain",
+      "href": "/services/sciatica"
+    },
+    {
+      "title": "Neck Pain / Cervical",
+      "blurb": "For neck stiffness, shoulder & arm pain",
+      "href": "/services/neck-pain"
+    },
+    {
+      "title": "Lower Back Pain",
+      "blurb": "Chronic back pain, muscle spasm & posture",
+      "href": "/services/back-pain"
+    },
+    {
+      "title": "Sports Injury",
+      "blurb": "Injury rehab, strength & performance",
+      "href": "/services/sports-injury"
+    },
+    {
+      "title": "Post-Surgery Rehabilitation",
+      "blurb": "Pre & post-operative recovery",
+      "href": "/services/post-surgery-rehab"
+    }
+  ],
+  "highlights": [
+    {
+      "title": "Specialist Care",
+      "blurb": "Focused expertise in your condition"
+    },
+    {
+      "title": "Advanced Rehabilitation",
+      "blurb": "Active, movement-based therapy"
+    },
+    {
+      "title": "Personalized Care",
+      "blurb": "Tailored to your condition"
+    },
+    {
+      "title": "Clear Next Steps",
+      "blurb": "Discuss your care options"
+    },
+    {
+      "title": "Online Consultation",
+      "blurb": "Care from anywhere"
+    },
+    {
+      "title": "Safe & Effective",
+      "blurb": "Non-surgical, drug-free"
+    }
+  ],
+  "journey": [
+    {
+      "title": "Share Your Details",
+      "blurb": "Fill a simple form & upload reports"
+    },
+    {
+      "title": "Expert Evaluation",
+      "blurb": "The doctor reviews your case"
+    },
+    {
+      "title": "Discuss Next Steps",
+      "blurb": "Understand the options for your concern"
+    },
+    {
+      "title": "Choose Further Care",
+      "blurb": "Discuss how you would like to continue"
+    }
+  ],
+  "how_it_works": [
+    {
+      "title": "Describe your symptoms",
+      "blurb": "Tell us what hurts in your own words — no medical jargon needed."
+    },
+    {
+      "title": "Pick your slot",
+      "blurb": "Choose an available video consultation time and review the fee and inclusions."
+    },
+    {
+      "title": "Pay & you're booked",
+      "blurb": "Pay securely online to confirm instantly. The meeting link arrives on WhatsApp."
+    }
+  ],
+  "testimonials": [
+    {
+      "quote": "Sample review text. Replace with a real patient testimonial.",
+      "name": "Patient Name",
+      "place": "City",
+      "tag": "Condition"
+    },
+    {
+      "quote": "Sample review text. Replace with a real patient testimonial.",
+      "name": "Patient Name",
+      "place": "City",
+      "tag": "Condition"
+    },
+    {
+      "quote": "Sample review text. Replace with a real patient testimonial.",
+      "name": "Patient Name",
+      "place": "City",
+      "tag": "Condition"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What is included in an online consultation?",
+      "a": "A one-to-one video call with the doctor to discuss your concern and seek advice. Your applicable fee is shown during booking, before payment. Treatment plans and follow-ups are separate."
+    },
+    {
+      "q": "Do I need a doctor's referral?",
+      "a": "No referral is needed. You can book directly for an assessment."
+    },
+    {
+      "q": "How many sessions will I need?",
+      "a": "It depends on your condition and how long you have had it. After your first assessment you will get a clear plan with the expected number of sessions."
+    },
+    {
+      "q": "What are your fees?",
+      "a": "You will see the exact amount at checkout before you pay."
+    },
+    {
+      "q": "What if I need to reschedule or cancel?",
+      "a": "Message us on WhatsApp. With 24 hours' notice you get free rescheduling or a full refund."
+    },
+    {
+      "q": "Is my health information kept private?",
+      "a": "Yes. Your records are confidential and used only for your care, billing and appointment messages."
+    }
+  ]
+}
