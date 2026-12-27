@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Request
+from fastapi import APIRouter, HTTPException, Request
 from fastapi.responses import HTMLResponse
 
 from app.templating import templates
@@ -26,3 +26,18 @@ async def online_consultation(request: Request):
     return templates.TemplateResponse(
         request, "online_consultation.html", {"active_page": "online"}
     )
+
+
+@router.get("/services/{slug}", response_class=HTMLResponse, name="service_detail")
+async def service_detail(request: Request, slug: str):
+    treatment = next((t for t in templates.env.globals["treatments"] if t["slug"] == slug), None)
+    if treatment is None:
+        raise HTTPException(status_code=404, detail="Treatment not found")
+    return templates.TemplateResponse(
+        request, "service_detail.html", {"active_page": "services", "t": treatment}
+    )
+
+
+@router.get("/contact", response_class=HTMLResponse, name="contact")
+async def contact(request: Request):
+    return templates.TemplateResponse(request, "contact.html", {"active_page": "contact"})

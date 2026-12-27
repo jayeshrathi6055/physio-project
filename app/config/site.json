@@ -64,7 +64,17 @@
         "label": "Telemedicine Consent",
         "href": "/telemedicine-consent"
       }
-    ]
+    ],
+    "hours_detail": "Mon–Sat 10AM–7PM, Sun closed",
+    "show_map": false,
+    "business": {
+      "operated_by": "",
+      "registration_no": "",
+      "tax_id": "",
+      "registered_office": "",
+      "grievance_contact": "",
+      "jurisdiction": ""
+    }
   },
   "doctor": {
     "name": "Dr. Komal Sharda",
@@ -269,43 +279,288 @@
       "title": "Slip Disc / Disc Herniation",
       "short": "Slip disc",
       "blurb": "Non-surgical relief for slipped discs and the nerve compression they cause.",
-      "href": "/services/slip-disc"
+      "href": "/services/slip-disc",
+      "slug": "slip-disc",
+      "intro": "treats slip disc (disc herniation) without surgery. A slipped disc bulges and presses on a spinal nerve, causing back pain that can travel into the arm or leg. Targeted exercise, hands-on therapy and posture correction help reduce that pressure, calm the nerve and restore movement.",
+      "symptoms": [
+        "Sharp or burning back pain that radiates into the buttock, leg or arm",
+        "Numbness, tingling or pins-and-needles in a limb",
+        "Muscle weakness or a feeling that the leg may give way",
+        "Pain that worsens with forward bending, long sitting or coughing",
+        "Stiffness and difficulty straightening up after rest"
+      ],
+      "approach": [
+        "Detailed assessment to confirm the affected level and rule out warning signs",
+        "Directional exercises to ease nerve pain and reduce leg symptoms",
+        "Manual therapy and gentle mobilisation to offload the irritated disc",
+        "Core and spinal stabilisation training to protect the segment",
+        "Posture, ergonomics and lifting re-education for daily routines",
+        "A graded home programme so progress continues between sessions"
+      ],
+      "faqs": [
+        {
+          "q": "Can a slipped disc heal without surgery?",
+          "a": "Often, yes. Most disc herniations improve with conservative care such as structured physiotherapy, activity modification and time. Surgery is usually reserved for severe or progressive nerve compression."
+        },
+        {
+          "q": "How long does physiotherapy for a slip disc take?",
+          "a": "Many patients notice meaningful relief within a few weeks, though full recovery and strengthening can take a few months depending on the herniation and how long symptoms have been present. Progress is reviewed regularly and the plan adjusted."
+        },
+        {
+          "q": "Should I rest completely or keep moving?",
+          "a": "Prolonged bed rest is no longer advised. Gentle, guided movement helps recovery. You will be shown which positions and exercises calm your symptoms and which to avoid in the early phase."
+        },
+        {
+          "q": "When should I be worried about my back pain?",
+          "a": "Seek urgent medical care if you lose bladder or bowel control, notice numbness around the groin, or have rapidly worsening leg weakness. These are rare warning signs. For typical radiating back pain, a physiotherapy assessment is a sensible first step."
+        }
+      ]
     },
     {
       "title": "Sciatica Pain",
       "short": "Sciatica",
       "blurb": "Relief from radiating leg pain, tingling and numbness along the sciatic nerve.",
-      "href": "/services/sciatica"
+      "href": "/services/sciatica",
+      "slug": "sciatica",
+      "intro": "treats sciatica — pain that travels from the lower back down the leg along the sciatic nerve. It is usually caused by a disc problem, tight muscles or nerve irritation. Nerve-mobilising exercises, hands-on therapy and strengthening help settle the pain and reduce the chance of it returning.",
+      "symptoms": [
+        "Pain radiating from the lower back or buttock down one leg",
+        "Burning, shooting or electric-shock-like sensations in the leg",
+        "Tingling, numbness or weakness in the leg or foot",
+        "Pain that flares with prolonged sitting, standing or driving",
+        "Relief or worsening with specific positions or movements"
+      ],
+      "approach": [
+        "Neurological screening to locate the irritated nerve",
+        "Nerve mobilisation exercises to reduce sensitivity",
+        "Directional and core exercises to take load off the nerve",
+        "Soft-tissue release for tight gluteal and hip muscles",
+        "Progressive strengthening of the hips, core and lower back",
+        "Activity pacing and ergonomic advice for desk and commute habits"
+      ],
+      "faqs": [
+        {
+          "q": "What actually causes sciatica?",
+          "a": "Sciatica is a symptom, not a diagnosis. It is most often caused by a herniated lumbar disc pressing on a nerve root, but can also come from spinal narrowing, a tight hip muscle or general nerve irritation. An assessment identifies the source so treatment targets the real cause."
+        },
+        {
+          "q": "How long does sciatica take to go away with physiotherapy?",
+          "a": "Many people notice their leg pain easing within a few weeks of guided physiotherapy, with continued strengthening over the following months to reduce the chance of recurrence. Long-standing cases can take longer."
+        },
+        {
+          "q": "Is walking good for sciatica?",
+          "a": "Gentle walking is usually helpful and keeps the nerve and joints moving, but the right amount varies. You will be guided on safe distances and pacing, alongside specific exercises."
+        },
+        {
+          "q": "Do I need an MRI before treatment?",
+          "a": "Not always. Most sciatica can be assessed and managed clinically. Imaging is usually reserved for severe, persistent or worsening cases, or when warning signs are present."
+        }
+      ]
     },
     {
       "title": "Neck & Cervical Pain",
       "short": "Neck pain",
       "blurb": "Treatment for neck stiffness, cervical pain and pain radiating into the arm.",
-      "href": "/services/neck-pain"
+      "href": "/services/neck-pain",
+      "slug": "neck-pain",
+      "intro": "treats neck and cervical pain, including the stiffness and headaches that come from long hours at a screen. Causes range from poor posture and muscle strain to cervical disc and nerve problems. Hands-on therapy, targeted exercise and posture correction help restore comfortable movement.",
+      "symptoms": [
+        "Neck stiffness and reduced ability to turn or look up",
+        "Aching pain spreading to the shoulders or upper back",
+        "Pain, tingling or numbness travelling into the arm or hand",
+        "Tension headaches starting at the base of the skull",
+        "Symptoms that worsen after long screen or phone use"
+      ],
+      "approach": [
+        "Assessment of neck movement, posture and nerve involvement",
+        "Manual therapy and joint mobilisation to ease stiffness",
+        "Deep neck and postural strengthening exercises",
+        "Soft-tissue release for tight neck and shoulder muscles",
+        "Workstation and phone ergonomics tailored to your daily routine",
+        "Headache-focused techniques when the pain comes from the neck"
+      ],
+      "faqs": [
+        {
+          "q": "Why does my neck hurt so much from desk work?",
+          "a": "Long hours looking down at a screen or phone load the neck muscles and joints, leading to stiffness and fatigue. Physiotherapy addresses both the symptoms and the posture and ergonomics behind them, so relief lasts."
+        },
+        {
+          "q": "Can physiotherapy help neck pain that goes into my arm?",
+          "a": "Often, yes. Pain radiating into the arm can point to nerve irritation in the neck. An assessment identifies this, and mobilisation plus specific exercises can reduce the irritation and strengthen the supporting muscles."
+        },
+        {
+          "q": "Are neck cracking sounds dangerous?",
+          "a": "Painless clicking during movement is usually harmless and very common. If it comes with pain, dizziness or arm symptoms, it is worth having it assessed."
+        },
+        {
+          "q": "How can I prevent neck pain from coming back?",
+          "a": "Regular movement breaks, a well-set-up workstation, supportive pillow height and the strengthening exercises in your plan all help. These habits are built into your programme so the improvement lasts."
+        }
+      ]
     },
     {
       "title": "Lower Back Pain",
       "short": "Back pain",
       "blurb": "Care for chronic low back pain, muscle spasm and posture-related strain.",
-      "href": "/services/back-pain"
+      "href": "/services/back-pain",
+      "slug": "back-pain",
+      "intro": "treats lower back pain — one of the most common reasons people seek physiotherapy. Whether it is a sudden muscle spasm or a long-standing ache, the cause is identified first, then exercise, hands-on therapy and posture correction are used to relieve pain and build a stronger, more resilient back.",
+      "symptoms": [
+        "Dull, aching or sharp pain across the lower back",
+        "Muscle spasm and stiffness, especially in the morning",
+        "Pain that worsens with prolonged sitting, standing or bending",
+        "Difficulty bending, lifting or rising from a chair",
+        "Discomfort that limits work, exercise or daily chores"
+      ],
+      "approach": [
+        "Thorough assessment to classify the pain and screen for warning signs",
+        "Manual therapy and mobilisation to relieve spasm and stiffness",
+        "Core and hip strengthening for lasting spinal support",
+        "Graded exercise and movement retraining to rebuild confidence",
+        "Posture, lifting and ergonomic coaching for home and work",
+        "A progressive home programme to keep your back strong long term"
+      ],
+      "faqs": [
+        {
+          "q": "Is most lower back pain serious?",
+          "a": "Usually not. The large majority of low back pain is mechanical rather than caused by a serious disease, and it responds well to physiotherapy and staying active. A careful assessment screens for the rare warning signs."
+        },
+        {
+          "q": "Should I avoid bending and lifting if my back hurts?",
+          "a": "Avoiding movement entirely tends to leave backs stiffer and weaker. You will be taught how to bend and lift confidently and to load the back gradually."
+        },
+        {
+          "q": "Will exercise make my back pain worse?",
+          "a": "The right exercise, dosed correctly, usually helps rather than harms. Mild discomfort while building strength is normal. Your response is monitored and the plan adjusted so you progress without flare-ups."
+        },
+        {
+          "q": "When should I see a physiotherapist for back pain?",
+          "a": "If your pain lasts more than a couple of weeks, keeps returning, or limits your daily life, an assessment is worthwhile. Early guided care often stops acute pain becoming a chronic problem."
+        }
+      ]
     },
     {
       "title": "Sports Injury Rehabilitation",
       "short": "Sports injury",
       "blurb": "Rehab to recover from sprains, strains and overuse injuries and return to play.",
-      "href": "/services/sports-injury"
+      "href": "/services/sports-injury",
+      "slug": "sports-injury",
+      "intro": "provides sports injury rehabilitation for athletes and active people. From ankle sprains and hamstring strains to knee and shoulder injuries, assessment, progressive loading and sport-specific training restore strength, control and confidence so you can return to your sport safely.",
+      "symptoms": [
+        "Pain, swelling or bruising after a specific injury or game",
+        "Reduced strength, power or range of movement in a joint",
+        "Instability or a feeling that the joint may give way",
+        "Recurring or nagging overuse pain that limits training",
+        "Difficulty returning to your previous level of sport"
+      ],
+      "approach": [
+        "Injury assessment to grade the tissue and stage of healing",
+        "Early pain and swelling management with safe loading",
+        "Progressive strength and flexibility programme for the injured area",
+        "Balance and movement-control retraining",
+        "Sport-specific drills and return-to-play testing",
+        "Load management and prevention strategies to reduce re-injury"
+      ],
+      "faqs": [
+        {
+          "q": "How soon can I return to sport after an injury?",
+          "a": "It depends on the tissue injured and the demands of your sport. Rather than rushing to a date, objective return-to-play benchmarks for strength, control and confidence are used so you go back when your body is ready."
+        },
+        {
+          "q": "Do I need to stop training completely while I heal?",
+          "a": "Rarely. Complete rest can slow recovery and cost fitness. You will usually keep training around the injury, with modified load and exercises."
+        },
+        {
+          "q": "Can physiotherapy prevent future sports injuries?",
+          "a": "Yes. A large part of sports rehab is prevention: correcting strength imbalances, improving movement control and managing training load reduces the chance of the injury returning."
+        },
+        {
+          "q": "What sports injuries do you treat?",
+          "a": "The full range, including ankle and knee sprains, hamstring and calf strains, shoulder problems, elbow tendon pain and overuse injuries from running, gym and field sports."
+        }
+      ]
     },
     {
       "title": "Post-Surgery Rehabilitation",
       "short": "Post-surgery rehab",
       "blurb": "Structured recovery after orthopaedic surgery to restore strength and movement.",
-      "href": "/services/post-surgery-rehab"
+      "href": "/services/post-surgery-rehab",
+      "slug": "post-surgery-rehab",
+      "intro": "provides rehabilitation after orthopaedic procedures such as knee and hip replacement, ligament reconstruction and spine surgery. Following your surgeon's protocol, safe, staged exercise restores movement, rebuilds strength and helps you return to independent daily life with confidence.",
+      "symptoms": [
+        "Stiffness and limited movement around the operated joint",
+        "Weakness and muscle loss after a period of rest",
+        "Swelling, discomfort or difficulty bearing weight",
+        "Reduced confidence with walking, stairs or daily tasks",
+        "Uncertainty about which activities are safe at each stage"
+      ],
+      "approach": [
+        "Rehabilitation aligned with your surgeon's post-operative protocol",
+        "Early gentle mobility and swelling control in the protected phase",
+        "Progressive strengthening as healing milestones are reached",
+        "Walking, balance and stair retraining for safe independence",
+        "Scar and soft-tissue management where appropriate",
+        "Goal-based progression back to work, exercise and daily life"
+      ],
+      "faqs": [
+        {
+          "q": "When should I start physiotherapy after surgery?",
+          "a": "Often sooner than people expect. Many protocols begin gentle rehabilitation within days of surgery to prevent stiffness and weakness. Rehab always works within the timeline your surgeon sets."
+        },
+        {
+          "q": "Will rehabilitation be painful?",
+          "a": "Some discomfort while restoring movement and strength is normal, but rehab should not be sharply painful. Progress is paced to what your healing tissue can handle and adjusted to how you respond."
+        },
+        {
+          "q": "How long does post-surgery rehab take?",
+          "a": "It varies widely by procedure, from several weeks for minor surgery to several months for joint replacements or ligament reconstructions. Clear milestones show you where you are in recovery."
+        },
+        {
+          "q": "Do you follow my surgeon's instructions?",
+          "a": "Always. Post-operative rehabilitation must respect the protective phases your surgeon specifies. Your programme is built around those protocols and progressed only when it is safe."
+        }
+      ]
     },
     {
       "title": "Frozen Shoulder",
       "short": "Frozen shoulder",
       "blurb": "Treatment to ease pain and restore movement in a stiff, frozen shoulder.",
-      "href": "/services/frozen-shoulder"
+      "href": "/services/frozen-shoulder",
+      "slug": "frozen-shoulder",
+      "intro": "treats frozen shoulder (adhesive capsulitis) — a condition where the shoulder becomes painful and progressively stiff. It often develops gradually and can take time to resolve. Hands-on therapy, staged mobility work and graded strengthening help reduce pain and steadily restore range of movement.",
+      "symptoms": [
+        "Deep, aching shoulder pain, often worse at night",
+        "Progressive stiffness and loss of shoulder movement",
+        "Difficulty reaching overhead, behind the back or to the side",
+        "Trouble with dressing, grooming and everyday reaching tasks",
+        "Pain that may settle while stiffness lingers"
+      ],
+      "approach": [
+        "Assessment to confirm the stage — freezing, frozen or thawing",
+        "Pain-relieving manual therapy and gentle joint mobilisation",
+        "Stage-appropriate stretching to restore range without flaring pain",
+        "Progressive strengthening as the shoulder begins to free up",
+        "A daily home mobility routine to maintain hard-won gains",
+        "Activity advice to keep using the arm safely through recovery"
+      ],
+      "faqs": [
+        {
+          "q": "How long does a frozen shoulder last?",
+          "a": "It typically passes through painful 'freezing', stiff 'frozen' and recovering 'thawing' stages, and can take many months to resolve. Physiotherapy helps control pain and restore movement, and the approach is tailored to your current stage."
+        },
+        {
+          "q": "Should I push through the pain to keep it moving?",
+          "a": "Not in the early painful stage — forcing movement can aggravate it. Exercise intensity is matched to the stage of your shoulder: ease pain first, then restore range as it allows. Gentle, consistent work beats aggressive stretching."
+        },
+        {
+          "q": "What causes frozen shoulder?",
+          "a": "It often appears without a clear trigger, but it is more common after periods of shoulder immobility and in people with diabetes or thyroid conditions. Identifying contributing factors helps guide your recovery."
+        },
+        {
+          "q": "Can frozen shoulder be treated without injections or surgery?",
+          "a": "Most frozen shoulders improve with physiotherapy and time, without surgery. If symptoms are severe, you will be advised when a medical opinion on additional options may be appropriate."
+        }
+      ]
     }
   ],
   "online_consultation": {
@@ -355,5 +610,9 @@
         "a": "Contact the clinic with your booking reference and payment receipt, and ask for a written clarification or a review of your refund request."
       }
     ]
+  },
+  "contact": {
+    "intro": "is reachable by phone, email and WhatsApp. Call to ask a question, book an in-clinic visit, or arrange an online video consultation — most enquiries get a same-day reply.",
+    "blurb": "Call, WhatsApp, email, or walk in — most enquiries get a same-day reply, and directions to the clinic are below."
   }
 }

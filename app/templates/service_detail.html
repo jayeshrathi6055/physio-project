@@ -1,0 +1,133 @@
+{% extends "base.html" %}
+{% from "macros.html" import section_heading, cta_banner with context %}
+
+{# Renders one condition page. Expects: `t` (the treatment dict from site.json). #}
+{% block title %}{{ t.title }} Treatment in {{ site.city }}{% endblock %}
+{% block meta_description %}{{ site.name }}, led by {{ doctor.name }}, {{ t.intro }}{% endblock %}
+
+{% block content %}
+
+{# ───────────── Hero ───────────── #}
+<section class="relative overflow-hidden bg-navy-900 text-white" aria-labelledby="service-title">
+    <div aria-hidden="true" class="glow-teal pointer-events-none absolute -right-24 -top-24 h-96 w-96 opacity-50"></div>
+    <div class="relative mx-auto w-full max-w-7xl px-4 pb-16 pt-8 sm:px-6 sm:pb-20 sm:pt-10 lg:px-8 lg:pb-24">
+        <nav aria-label="Breadcrumb">
+            <ol class="flex flex-wrap items-center gap-2 text-sm text-slate-400">
+                <li><a href="{{ url_for('home') }}" class="transition-colors hover:text-white">Home</a></li>
+                <li aria-hidden="true">/</li>
+                <li><a href="{{ url_for('services') }}" class="transition-colors hover:text-white">Treatments</a></li>
+                <li aria-hidden="true">/</li>
+                <li aria-current="page" class="text-slate-200">{{ t.title }}</li>
+            </ol>
+        </nav>
+
+        <div class="mt-8 max-w-3xl">
+            <h1 id="service-title" class="text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl">{{ t.title }}</h1>
+            <p class="mt-5 text-base leading-relaxed text-slate-300 sm:text-lg">
+                {{ site.name }}, a physiotherapy clinic in {{ site.city }} led by {{ doctor.name }}, {{ t.intro }}
+            </p>
+            <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+                <a href="/book" class="inline-flex h-14 items-center justify-center rounded-full bg-accent px-7 text-base font-semibold text-navy-900 shadow-glow transition hover:-translate-y-0.5 hover:brightness-105">Get appointment</a>
+                <a href="/clinic-visit" class="inline-flex h-14 items-center justify-center rounded-full border border-white/25 px-7 text-base font-semibold text-white transition hover:bg-white/10">Clinic visit</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+{# ───────────── Symptoms ───────────── #}
+<section class="py-12 sm:py-20 lg:py-24">
+    <div class="mx-auto w-full max-w-4xl px-4 sm:px-6 lg:px-8">
+        {{ section_heading("Symptoms", "Symptoms", "we see", "Patients with " ~ t.title | lower ~ " often describe one or more of the following. If these sound familiar, an assessment can identify the cause.") }}
+
+        <ul class="mt-10 space-y-3">
+            {% for s in t.symptoms %}
+                <li class="flex items-start gap-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-soft sm:p-5">
+                    <span aria-hidden="true" class="mt-0.5 grid size-7 shrink-0 place-items-center rounded-full bg-teal-50 text-sm font-bold text-teal-600">✓</span>
+                    <span class="text-slate-700">{{ s }}</span>
+                </li>
+            {% endfor %}
+        </ul>
+    </div>
+</section>
+
+{# ───────────── Approach ───────────── #}
+<section class="border-y border-slate-200 bg-white py-12 sm:py-20 lg:py-24">
+    <div class="mx-auto w-full max-w-5xl px-4 sm:px-6 lg:px-8">
+        {{ section_heading("Our Approach", "How we", "treat it", "A personalised, evidence-based and non-surgical approach. Your plan is built around your assessment and progresses as you recover.") }}
+
+        <ol class="mt-10 grid gap-4 sm:grid-cols-2">
+            {% for step in t.approach %}
+                <li class="flex items-start gap-4 rounded-2xl border border-slate-200 bg-slate-50 p-5">
+                    <span class="grid size-10 shrink-0 place-items-center rounded-full bg-teal-500 text-sm font-bold text-white">{{ loop.index }}</span>
+                    <p class="pt-1.5 text-slate-700">{{ step }}</p>
+                </li>
+            {% endfor %}
+        </ol>
+    </div>
+</section>
+
+{# ───────────── FAQ ───────────── #}
+<section class="py-12 sm:py-20 lg:py-24">
+    <div class="mx-auto w-full max-w-3xl px-4 sm:px-6 lg:px-8">
+        {{ section_heading("FAQs", t.title, "questions", "Answers to the questions patients ask most about this condition and its treatment.") }}
+
+        <div class="mt-10 divide-y divide-slate-200 overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-soft">
+            {% for item in t.faqs %}
+                <details name="service-faq" class="group">
+                    <summary class="flex cursor-pointer items-center justify-between gap-4 px-5 py-5 text-left font-medium text-slate-900 transition-colors hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500/50 sm:px-6">
+                        <span>{{ item.q }}</span>
+                        <span aria-hidden="true" class="flex size-8 shrink-0 items-center justify-center rounded-full bg-teal-500/10 text-teal-600 transition-transform duration-200 group-open:rotate-180">▾</span>
+                    </summary>
+                    <div class="px-5 pb-5 text-sm leading-relaxed text-slate-500 sm:px-6 sm:text-base">{{ item.a }}</div>
+                </details>
+            {% endfor %}
+        </div>
+        <p class="mt-5 text-center text-xs text-slate-500">This information is for general guidance and is not a substitute for an individual assessment.</p>
+    </div>
+</section>
+
+{# ───────────── Mid-page CTA strip ───────────── #}
+<section class="pb-12 sm:pb-16">
+    <div class="mx-auto w-full max-w-5xl px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col items-start justify-between gap-5 rounded-3xl border border-teal-200 bg-teal-50 p-6 sm:flex-row sm:items-center sm:p-8">
+            <div>
+                <p class="text-lg font-bold text-slate-900">Ready to treat your {{ t.title | lower }}?</p>
+                <p class="mt-1 text-sm text-slate-600">Book an assessment with {{ doctor.name }} — in clinic or online.</p>
+            </div>
+            <div class="flex flex-wrap gap-3">
+                <a href="/book" class="inline-flex h-12 items-center rounded-full bg-teal-600 px-6 text-sm font-bold text-white transition hover:bg-teal-700">Get appointment</a>
+                <a href="{{ url_for('contact') }}" class="inline-flex h-12 items-center rounded-full border border-teal-300 px-6 text-sm font-semibold text-teal-800 transition hover:bg-teal-100">Ask a question</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+{# ───────────── Other treatments ───────────── #}
+<section class="border-t border-slate-200 bg-white py-12 sm:py-16">
+    <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="text-center">
+            <p class="eyebrow">More Treatments</p>
+            <h2 class="mt-3 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">Explore other conditions we treat</h2>
+        </div>
+        <ul class="mt-8 flex flex-wrap justify-center gap-2.5">
+            {% for other in treatments if other.slug != t.slug %}
+                <li>
+                    <a href="{{ url_for('service_detail', slug=other.slug) }}"
+                       class="inline-flex items-center rounded-full border border-slate-200 bg-slate-50 px-4 py-2 text-sm font-medium text-slate-800 transition hover:border-teal-300 hover:bg-teal-50 hover:text-teal-700">{{ other.short }}</a>
+                </li>
+            {% endfor %}
+        </ul>
+        <div class="mt-6 text-center">
+            <a href="{{ url_for('services') }}" class="inline-flex items-center gap-1.5 text-sm font-semibold text-teal-600 transition-all hover:gap-2.5">View all treatments <span aria-hidden="true">→</span></a>
+        </div>
+    </div>
+</section>
+
+{# ───────────── Closing CTA ───────────── #}
+<section class="py-12 pb-24 sm:py-20 lg:py-24">
+    <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+        {{ cta_banner("Start your recovery from " ~ t.title | lower, "Book an assessment with " ~ doctor.name ~ " at " ~ site.name ~ " to discuss your concern. Talk through your symptoms and understand the options for your care.", "Call " ~ site.phone, "tel:" ~ site.phone_href) }}
+    </div>
+</section>
+
+{% endblock %}
