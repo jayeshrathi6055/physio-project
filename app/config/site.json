@@ -218,5 +218,142 @@
       "q": "Is my health information kept private?",
       "a": "Yes. Your records are confidential and used only for your care, billing and appointment messages."
     }
-  ]
+  ],
+  "about": {
+    "intro": "Add a short professional introduction here: your clinic, the areas you focus on, your qualifications and years of practice, and the kind of care patients can expect.",
+    "badges": [
+      "BPT, MPT",
+      "10+ years",
+      "Thousands of patients",
+      "Non-surgical care"
+    ],
+    "credentials_intro": "Add a sentence about your formal training, your registration and the principles your care is built on.",
+    "credentials": [
+      {
+        "title": "BPT — Bachelor of Physiotherapy",
+        "blurb": "Core clinical foundation in musculoskeletal and neuro rehabilitation."
+      },
+      {
+        "title": "MPT — Master of Physiotherapy",
+        "blurb": "Specialisation in orthopaedic and spine physiotherapy."
+      },
+      {
+        "title": "10+ years of clinical practice",
+        "blurb": "Hands-on experience across spine, sports and post-surgical recovery."
+      }
+    ],
+    "credentials_note": "Degrees, years of experience and the council registration number are shown for transparency and can be confirmed with the clinic on request.",
+    "approach_intro": "Describe your overall philosophy of care in two or three sentences.",
+    "approach": [
+      {
+        "title": "Root-cause assessment, not just symptom relief",
+        "blurb": "Every plan starts with a detailed clinical assessment to find why the pain is there — posture, movement patterns, muscle imbalance or nerve involvement — so the source is treated, not only the symptom."
+      },
+      {
+        "title": "Non-surgical, conservative first",
+        "blurb": "Most spine, joint and soft-tissue conditions respond well to structured physiotherapy. The aim is to recover and return to activity without surgery wherever it is clinically appropriate."
+      },
+      {
+        "title": "Evidence-based rehabilitation",
+        "blurb": "Manual therapy, modern modalities and graded exercise are combined according to current physiotherapy evidence, then progressed as you improve — no one-size-fits-all protocols."
+      },
+      {
+        "title": "Personalised plans you can follow",
+        "blurb": "You leave with a clear home programme and milestones. Progress is tracked at each visit and the plan is adjusted so recovery stays on schedule."
+      }
+    ],
+    "recommendation": "High"
+  },
+  "treatments": [
+    {
+      "title": "Slip Disc / Disc Herniation",
+      "short": "Slip disc",
+      "blurb": "Non-surgical relief for slipped discs and the nerve compression they cause.",
+      "href": "/services/slip-disc"
+    },
+    {
+      "title": "Sciatica Pain",
+      "short": "Sciatica",
+      "blurb": "Relief from radiating leg pain, tingling and numbness along the sciatic nerve.",
+      "href": "/services/sciatica"
+    },
+    {
+      "title": "Neck & Cervical Pain",
+      "short": "Neck pain",
+      "blurb": "Treatment for neck stiffness, cervical pain and pain radiating into the arm.",
+      "href": "/services/neck-pain"
+    },
+    {
+      "title": "Lower Back Pain",
+      "short": "Back pain",
+      "blurb": "Care for chronic low back pain, muscle spasm and posture-related strain.",
+      "href": "/services/back-pain"
+    },
+    {
+      "title": "Sports Injury Rehabilitation",
+      "short": "Sports injury",
+      "blurb": "Rehab to recover from sprains, strains and overuse injuries and return to play.",
+      "href": "/services/sports-injury"
+    },
+    {
+      "title": "Post-Surgery Rehabilitation",
+      "short": "Post-surgery rehab",
+      "blurb": "Structured recovery after orthopaedic surgery to restore strength and movement.",
+      "href": "/services/post-surgery-rehab"
+    },
+    {
+      "title": "Frozen Shoulder",
+      "short": "Frozen shoulder",
+      "blurb": "Treatment to ease pain and restore movement in a stiff, frozen shoulder.",
+      "href": "/services/frozen-shoulder"
+    }
+  ],
+  "online_consultation": {
+    "points": [
+      "One-to-one video assessment",
+      "Talk directly with the doctor",
+      "Discuss your symptoms",
+      "Consultation advice"
+    ],
+    "steps": [
+      {
+        "title": "Choose your time",
+        "blurb": "Share your details, select an available appointment and review the consultation fee before paying."
+      },
+      {
+        "title": "Meet the doctor",
+        "blurb": "Join your one-to-one video consultation. Discuss your symptoms, concerns and questions."
+      },
+      {
+        "title": "Decide your next step",
+        "blurb": "Discuss the options that suit your concern and decide how you would like to move forward."
+      }
+    ],
+    "faqs": [
+      {
+        "q": "What is included in an online consultation?",
+        "a": "A one-to-one video call with the doctor to discuss your concern and seek advice. Your applicable fee is shown during booking, before payment. Treatment plans, exercise programmes and follow-ups are separate services."
+      },
+      {
+        "q": "Will I receive a treatment plan or home exercise videos with this booking?",
+        "a": "No. This booking is for the video consultation only. If further care is recommended, ask for its scope and price before deciding to proceed."
+      },
+      {
+        "q": "Do I have to buy a treatment programme after the consultation?",
+        "a": "No. Booking a consultation does not enrol you in a treatment programme. Any further treatment is a separate decision."
+      },
+      {
+        "q": "What should I have ready for my video appointment?",
+        "a": "Use a phone or computer with a working camera, microphone and a stable connection, and choose a quiet, private space. Keep your questions and any existing reports handy to discuss during the call."
+      },
+      {
+        "q": "Can every concern be assessed over video?",
+        "a": "An online consultation has limitations. The doctor may advise an in-person assessment if your concern needs a physical examination. An online appointment does not guarantee a diagnosis or a particular recovery outcome."
+      },
+      {
+        "q": "I have a question about a previous payment. What should I do?",
+        "a": "Contact the clinic with your booking reference and payment receipt, and ask for a written clarification or a review of your refund request."
+      }
+    ]
+  }
 }

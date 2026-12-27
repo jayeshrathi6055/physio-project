@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+{% from "macros.html" import portrait, section_heading, cta_banner with context %}
+
+{% block title %}About {{ doctor.name }}{% endblock %}
+{% block meta_description %}Learn about {{ doctor.name }}, {{ doctor.title }} — qualifications, approach to care and the conditions treated.{% endblock %}
+
+{% block content %}
+
+{# ───────────── Hero ───────────── #}
+<section class="relative overflow-hidden bg-navy-900 text-white" aria-labelledby="about-title">
+    <div class="mx-auto grid w-full max-w-7xl items-center gap-10 px-4 pb-16 pt-10 sm:px-6 sm:pb-20 sm:pt-12 lg:grid-cols-[1.2fr_0.8fr] lg:gap-14 lg:px-8 lg:pb-24 lg:pt-16">
+        <div>
+            <p class="eyebrow !text-teal-300">About</p>
+            <h1 id="about-title" class="mt-3 text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl">
+                Meet {{ doctor.name }} <span class="text-slate-400">({{ doctor.title }})</span>
+            </h1>
+            <p class="mt-5 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">{{ about.intro }}</p>
+
+            <ul class="mt-7 flex flex-wrap gap-2.5">
+                {% for badge in about.badges %}
+                    <li class="inline-flex items-center rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-sm font-medium backdrop-blur">{{ badge }}</li>
+                {% endfor %}
+            </ul>
+
+            <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+                <a href="/book" class="inline-flex h-14 items-center justify-center rounded-full bg-accent px-7 text-base font-semibold text-navy-900 shadow-glow transition hover:-translate-y-0.5 hover:brightness-105">Get appointment</a>
+                <a href="/clinic-visit" class="inline-flex h-14 items-center justify-center rounded-full border border-white/25 px-7 text-base font-semibold text-white transition hover:bg-white/10">Clinic visit</a>
+            </div>
+        </div>
+
+        <div class="relative mx-auto w-full max-w-xs sm:max-w-sm lg:max-w-none">
+            <div class="glow-teal absolute -inset-6 opacity-80" aria-hidden="true"></div>
+            <div class="relative">{{ portrait("aspect-[4/5]") }}</div>
+        </div>
+    </div>
+</section>
+
+{# ───────────── Qualifications ───────────── #}
+<section class="py-12 sm:py-20 lg:py-24">
+    <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+        {{ section_heading("Qualifications & Credentials", "Qualified, registered and", "experienced", about.credentials_intro) }}
+
+        <ul class="mt-10 grid gap-4 md:grid-cols-3">
+            {% for c in about.credentials %}
+                <li class="flex gap-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-soft">
+                    <span class="grid size-11 shrink-0 place-items-center rounded-2xl bg-teal-50 text-lg font-bold text-teal-600" aria-hidden="true">✓</span>
+                    <div>
+                        <h3 class="font-semibold text-slate-900">{{ c.title }}</h3>
+                        <p class="mt-1.5 text-sm text-slate-500">{{ c.blurb }}</p>
+                    </div>
+                </li>
+            {% endfor %}
+        </ul>
+        <p class="mx-auto mt-6 max-w-2xl text-center text-sm text-slate-500">{{ about.credentials_note }}</p>
+    </div>
+</section>
+
+{# ───────────── Approach ───────────── #}
+<section class="border-y border-slate-200 bg-white py-12 sm:py-20 lg:py-24">
+    <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+        {{ section_heading("Our Approach", "How we help you recover", "for the long term", about.approach_intro) }}
+
+        <ul class="mt-10 grid gap-5 sm:grid-cols-2">
+            {% for a in about.approach %}
+                <li class="rounded-3xl border border-slate-200 bg-slate-50 p-7">
+                    <span class="grid size-11 place-items-center rounded-2xl bg-gradient-to-br from-teal-400 to-teal-600 font-bold text-white">{{ loop.index }}</span>
+                    <h3 class="mt-5 text-lg font-semibold tracking-tight text-slate-900">{{ a.title }}</h3>
+                    <p class="mt-2 text-sm leading-relaxed text-slate-500">{{ a.blurb }}</p>
+                </li>
+            {% endfor %}
+        </ul>
+        <p class="mt-8 text-center text-sm font-medium text-teal-700">Reviewed by {{ doctor.name }}, {{ doctor.title }}</p>
+    </div>
+</section>
+
+{# ───────────── Conditions we treat ───────────── #}
+<section class="py-12 sm:py-20 lg:py-24">
+    <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+        {{ section_heading("Conditions We Treat", "Common conditions we", "treat in " ~ site.city, "From slip disc and sciatica to sports injuries and post-surgical recovery, explore the conditions we manage most often.") }}
+
+        <ul class="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {% for t in treatments %}
+                <li>
+                    <a href="{{ t.href }}" class="group flex items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white px-5 py-4 font-medium text-slate-900 transition hover:-translate-y-0.5 hover:border-teal-300 hover:shadow-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">
+                        <span>{{ t.short }}</span>
+                        <span aria-hidden="true" class="text-teal-600 transition-transform group-hover:translate-x-1">→</span>
+                    </a>
+                </li>
+            {% endfor %}
+        </ul>
+        <div class="mt-8 text-center">
+            <a href="/services" class="inline-flex items-center gap-1.5 text-sm font-semibold text-teal-600 transition-all hover:gap-2.5">View all treatments <span aria-hidden="true">→</span></a>
+        </div>
+    </div>
+</section>
+
+{# ───────────── Stats ───────────── #}
+<section class="bg-navy-900 py-12 text-white sm:py-16">
+    <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+        <dl class="grid grid-cols-2 gap-8 text-center lg:grid-cols-4">
+            <div><dd class="text-3xl font-extrabold text-accent sm:text-4xl">{{ doctor.years }}</dd><dt class="mt-1 text-sm text-slate-300">Years of experience</dt></div>
+            <div><dd class="text-3xl font-extrabold text-accent sm:text-4xl">{{ doctor.patients }}</dd><dt class="mt-1 text-sm text-slate-300">Patients treated</dt></div>
+            <div><dd class="text-3xl font-extrabold text-accent sm:text-4xl">{{ site.rating }} <span class="text-amber-400">★</span></dd><dt class="mt-1 text-sm text-slate-300">Average patient rating</dt></div>
+            <div><dd class="text-3xl font-extrabold text-accent sm:text-4xl">{{ about.recommendation }}</dd><dt class="mt-1 text-sm text-slate-300">Patient recommendation</dt></div>
+        </dl>
+    </div>
+</section>
+
+{# ───────────── CTA ───────────── #}
+<section class="py-12 sm:py-20 lg:py-24">
+    <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+        {{ cta_banner("Ready to see " ~ doctor.name ~ "?", "Book an in-clinic appointment in " ~ site.city ~ ", or consult online from anywhere. Get an assessment-led plan built around your condition and goals.", "Clinic visit", "/clinic-visit") }}
+    </div>
+</section>
+
+{% endblock %}
