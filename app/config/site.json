@@ -33,11 +33,6 @@
         "href": "/online-consultation"
       },
       {
-        "key": "blog",
-        "label": "Blog",
-        "href": "/blog"
-      },
-      {
         "key": "contact",
         "label": "Contact",
         "href": "/contact"
