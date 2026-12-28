@@ -36,12 +36,8 @@
             </dl>
 
             <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-                <a href="/book"
+                <a href="{{ wa_link() }}" target="_blank" rel="noopener noreferrer"
                    class="inline-flex h-14 w-full items-center justify-center rounded-full bg-accent px-7 text-base font-semibold text-navy-900 shadow-glow transition hover:-translate-y-0.5 hover:brightness-105 sm:w-auto">
-                    Get appointment
-                </a>
-                <a href="https://wa.me/{{ site.whatsapp }}?text=Hi%2C%20I%27d%20like%20to%20book%20an%20appointment." target="_blank" rel="noopener noreferrer"
-                   class="inline-flex h-14 items-center justify-center gap-2 rounded-full border border-white/25 px-6 text-sm font-semibold text-white transition hover:bg-white/10">
                     Ask on WhatsApp
                 </a>
             </div>
@@ -73,9 +69,9 @@
                         <li><span class="block font-semibold">Upload Reports</span><span class="block text-xs text-slate-300">Share your MRI / X-ray</span></li>
                         <li><span class="block font-semibold">Personal attention</span><span class="block text-xs text-slate-300">One-to-one with your doctor</span></li>
                     </ul>
-                    <a href="/book"
+                    <a href="{{ wa_link() }}" target="_blank" rel="noopener noreferrer"
                        class="inline-flex h-12 w-full items-center justify-center rounded-xl bg-accent text-sm font-semibold text-navy-900 shadow-glow transition hover:brightness-105">
-                        Get appointment
+                        Ask on WhatsApp
                     </a>
                 </div>
             </div>
@@ -138,13 +134,6 @@
                     </li>
                 {% endfor %}
             </ol>
-            <a href="/login" class="mt-8 flex items-center gap-4 rounded-2xl border border-white/15 bg-navy-800/60 p-4 transition-colors hover:border-accent/40">
-                <div class="min-w-0 flex-1">
-                    <p class="text-sm font-semibold">Track everything in Patient Zone</p>
-                    <p class="mt-0.5 text-sm text-slate-300">Appointments, uploaded reports and your care records — together in your Patient Zone.</p>
-                </div>
-                <span aria-hidden="true" class="text-accent">→</span>
-            </a>
         </div>
     </div>
 </section>
@@ -214,7 +203,7 @@
         <div class="mx-auto max-w-2xl text-center">
             <p class="eyebrow">Simple process</p>
             <h2 class="mt-3 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">How It <span class="text-teal-500">Works</span></h2>
-            <p class="mx-auto mt-4 max-w-prose text-slate-500">From symptom to slot in three guided steps — no phone tag, no paperwork.</p>
+            <p class="mx-auto mt-4 max-w-prose text-slate-500">From symptom to slot in three simple steps — all on WhatsApp.</p>
         </div>
         <div class="relative mt-14 grid gap-6 md:grid-cols-3">
             {% for step in how_it_works %}
@@ -244,8 +233,7 @@
                     <li class="flex gap-2"><span aria-hidden="true" class="text-accent">✓</span>Understand your next steps</li>
                 </ul>
                 <div class="mt-8 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
-                    <a href="/book" class="inline-flex h-12 items-center rounded-full bg-white px-7 text-base font-semibold text-navy-900 shadow-glow transition hover:-translate-y-0.5">Get appointment →</a>
-                    <a href="https://wa.me/{{ site.whatsapp }}" target="_blank" rel="noopener noreferrer" class="inline-flex h-12 items-center rounded-xl px-7 text-base font-semibold text-white transition hover:bg-white/10">Ask on WhatsApp</a>
+                    <a href="{{ wa_link() }}" target="_blank" rel="noopener noreferrer" class="inline-flex h-12 items-center rounded-full bg-white px-7 text-base font-semibold text-navy-900 shadow-glow transition hover:-translate-y-0.5">Ask on WhatsApp →</a>
                 </div>
             </div>
             <div class="relative mt-12 grid gap-6 border-t border-white/15 pt-10 sm:grid-cols-3">
@@ -284,11 +272,9 @@
         <div class="relative overflow-hidden rounded-3xl bg-[#153e35] px-6 py-10 text-center shadow-lift sm:px-10 sm:py-12">
             <div aria-hidden="true" class="glow-teal pointer-events-none absolute -left-20 -top-24 h-64 w-64 opacity-40"></div>
             <h2 id="closing-cta-heading" class="relative text-2xl font-bold tracking-tight text-white sm:text-3xl">Ready to talk about your next step?</h2>
-            <p class="relative mx-auto mt-2 max-w-md text-white/85">Book a consult with {{ doctor.name }}, request a clinic visit, or ask on WhatsApp first.</p>
+            <p class="relative mx-auto mt-2 max-w-md text-white/85">Message {{ doctor.name }} on WhatsApp to book a consultation or ask a question first.</p>
             <div class="relative mt-7 flex flex-wrap items-center justify-center gap-3">
-                <a href="/book" class="inline-flex h-12 items-center rounded-full bg-white px-7 text-base font-semibold text-navy-900 shadow-lift transition hover:-translate-y-0.5">Get appointment</a>
-                <a href="/clinic-visit" class="inline-flex h-12 items-center rounded-full border border-white/30 px-7 text-base font-semibold text-white transition hover:bg-white/10">Clinic visit</a>
-                <a href="https://wa.me/{{ site.whatsapp }}" target="_blank" rel="noopener noreferrer" class="inline-flex h-12 items-center rounded-full px-7 text-base font-semibold text-white transition hover:bg-white/10">Ask on WhatsApp</a>
+                <a href="{{ wa_link() }}" target="_blank" rel="noopener noreferrer" class="inline-flex h-12 items-center rounded-full bg-white px-7 text-base font-semibold text-navy-900 shadow-lift transition hover:-translate-y-0.5">Ask on WhatsApp</a>
             </div>
         </div>
     </div>

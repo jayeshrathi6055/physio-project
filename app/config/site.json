@@ -1,7 +1,8 @@
 {
   "site": {
     "name": "Your Clinic Name",
-    "tagline": "Modern care, booked in seconds.",
+    "copyright_year": 2027,
+    "tagline": "Modern care, one WhatsApp message away.",
     "city": "Your City",
     "hours": "Mon–Sat 10AM–7PM",
     "phone": "+91 00000 00000",
@@ -36,28 +37,6 @@
         "key": "contact",
         "label": "Contact",
         "href": "/contact"
-      }
-    ],
-    "legal_links": [
-      {
-        "label": "Privacy Policy",
-        "href": "/privacy"
-      },
-      {
-        "label": "Terms & Conditions",
-        "href": "/terms"
-      },
-      {
-        "label": "Cancellation & Refunds",
-        "href": "/refunds"
-      },
-      {
-        "label": "Disclaimer",
-        "href": "/medical-disclaimer"
-      },
-      {
-        "label": "Telemedicine Consent",
-        "href": "/telemedicine-consent"
       }
     ],
     "hours_detail": "Mon–Sat 10AM–7PM, Sun closed",
@@ -166,16 +145,16 @@
   ],
   "how_it_works": [
     {
-      "title": "Describe your symptoms",
+      "title": "Message us on WhatsApp",
       "blurb": "Tell us what hurts in your own words — no medical jargon needed."
     },
     {
-      "title": "Pick your slot",
-      "blurb": "Choose an available video consultation time and review the fee and inclusions."
+      "title": "Choose your slot",
+      "blurb": "We share the available times and the consultation fee, so you know what to expect."
     },
     {
-      "title": "Pay & you're booked",
-      "blurb": "Pay securely online to confirm instantly. The meeting link arrives on WhatsApp."
+      "title": "Confirm & you're booked",
+      "blurb": "We confirm your appointment on WhatsApp, with the meeting link for online consultations."
     }
   ],
   "testimonials": [
@@ -201,11 +180,11 @@
   "faqs": [
     {
       "q": "What is included in an online consultation?",
-      "a": "A one-to-one video call with the doctor to discuss your concern and seek advice. Your applicable fee is shown during booking, before payment. Treatment plans and follow-ups are separate."
+      "a": "A one-to-one video call with the doctor to discuss your concern and seek advice. Your applicable fee is confirmed on WhatsApp before you pay. Treatment plans and follow-ups are separate."
     },
     {
       "q": "Do I need a doctor's referral?",
-      "a": "No referral is needed. You can book directly for an assessment."
+      "a": "No referral is needed. Message us on WhatsApp to book an assessment."
     },
     {
       "q": "How many sessions will I need?",
@@ -213,7 +192,7 @@
     },
     {
       "q": "What are your fees?",
-      "a": "You will see the exact amount at checkout before you pay."
+      "a": "We confirm the exact amount on WhatsApp before you pay."
     },
     {
       "q": "What if I need to reschedule or cancel?",
@@ -568,7 +547,7 @@
     "steps": [
       {
         "title": "Choose your time",
-        "blurb": "Share your details, select an available appointment and review the consultation fee before paying."
+        "blurb": "Message us on WhatsApp, pick an available time and confirm the consultation fee before you pay."
       },
       {
         "title": "Meet the doctor",
@@ -582,7 +561,7 @@
     "faqs": [
       {
         "q": "What is included in an online consultation?",
-        "a": "A one-to-one video call with the doctor to discuss your concern and seek advice. Your applicable fee is shown during booking, before payment. Treatment plans, exercise programmes and follow-ups are separate services."
+        "a": "A one-to-one video call with the doctor to discuss your concern and seek advice. Your applicable fee is confirmed on WhatsApp before you pay. Treatment plans, exercise programmes and follow-ups are separate services."
       },
       {
         "q": "Will I receive a treatment plan or home exercise videos with this booking?",

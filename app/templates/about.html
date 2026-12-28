@@ -23,8 +23,7 @@
             </ul>
 
             <div class="mt-8 flex flex-col gap-3 sm:flex-row">
-                <a href="/book" class="inline-flex h-14 items-center justify-center rounded-full bg-accent px-7 text-base font-semibold text-navy-900 shadow-glow transition hover:-translate-y-0.5 hover:brightness-105">Get appointment</a>
-                <a href="/clinic-visit" class="inline-flex h-14 items-center justify-center rounded-full border border-white/25 px-7 text-base font-semibold text-white transition hover:bg-white/10">Clinic visit</a>
+                <a href="{{ wa_link() }}" target="_blank" rel="noopener noreferrer" class="inline-flex h-14 items-center justify-center rounded-full bg-accent px-7 text-base font-semibold text-navy-900 shadow-glow transition hover:-translate-y-0.5 hover:brightness-105">Ask on WhatsApp</a>
             </div>
         </div>
 
@@ -109,7 +108,7 @@
 {# ───────────── CTA ───────────── #}
 <section class="py-12 sm:py-20 lg:py-24">
     <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-        {{ cta_banner("Ready to see " ~ doctor.name ~ "?", "Book an in-clinic appointment in " ~ site.city ~ ", or consult online from anywhere. Get an assessment-led plan built around your condition and goals.", "Clinic visit", "/clinic-visit") }}
+        {{ cta_banner("Ready to see " ~ doctor.name ~ "?", "Message us on WhatsApp to arrange an in-clinic appointment in " ~ site.city ~ ", or consult online from anywhere. Get an assessment-led plan built around your condition and goals.") }}
     </div>
 </section>
 

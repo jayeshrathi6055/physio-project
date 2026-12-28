@@ -18,10 +18,10 @@
             <p class="mt-5 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg">
                 A one-to-one video appointment with {{ doctor.name }} ({{ doctor.title }}). Get consultation advice from the comfort of your home.
             </p>
-            <p class="mt-4 max-w-xl text-sm text-slate-400">For patients in India and abroad. Your applicable appointment fee is shown when you book, before payment.</p>
+            <p class="mt-4 max-w-xl text-sm text-slate-400">For patients in India and abroad. Your applicable appointment fee is confirmed on WhatsApp before you pay.</p>
 
             <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-                <a href="/book" class="inline-flex h-14 items-center justify-center rounded-full bg-accent px-7 text-base font-semibold text-navy-900 shadow-glow transition hover:-translate-y-0.5 hover:brightness-105">Get appointment →</a>
+                <a href="{{ wa_link() }}" target="_blank" rel="noopener noreferrer" class="inline-flex h-14 items-center justify-center rounded-full bg-accent px-7 text-base font-semibold text-navy-900 shadow-glow transition hover:-translate-y-0.5 hover:brightness-105">Ask on WhatsApp →</a>
                 <a href="#consultation-faq" class="inline-flex h-14 items-center justify-center rounded-full border border-white/25 px-7 text-base font-semibold text-white transition hover:bg-white/10">Appointment FAQs</a>
             </div>
         </div>
@@ -32,11 +32,9 @@
             </span>
             <h2 class="mt-5 text-3xl font-bold tracking-tight">One-to-one. Online.</h2>
             <p class="mt-1 text-lg text-slate-300">A focused conversation.</p>
-            <p class="mt-4 text-sm text-slate-400">Available in India and internationally. Your applicable consultation fee is shown during booking, before you pay.</p>
+            <p class="mt-4 text-sm text-slate-400">Available in India and internationally. Your applicable consultation fee is confirmed on WhatsApp before you pay.</p>
             <div class="mt-7 flex flex-col gap-3">
-                <a href="/book" class="inline-flex h-12 items-center justify-center rounded-xl bg-accent text-sm font-semibold text-navy-900 shadow-glow transition hover:brightness-105">Get appointment →</a>
-                <a href="https://wa.me/{{ site.whatsapp }}?text=Hi%2C%20I%20have%20a%20question%20about%20the%20video%20consultation%20and%20what%20the%20fee%20includes." target="_blank" rel="noopener noreferrer"
-                   class="inline-flex h-12 items-center justify-center rounded-xl border border-white/20 text-sm font-semibold text-white transition hover:bg-white/10">Ask a question on WhatsApp</a>
+                <a href="{{ wa_link() }}" target="_blank" rel="noopener noreferrer" class="inline-flex h-12 items-center justify-center rounded-xl bg-accent text-sm font-semibold text-navy-900 shadow-glow transition hover:brightness-105">Ask on WhatsApp →</a>
             </div>
         </div>
     </div>

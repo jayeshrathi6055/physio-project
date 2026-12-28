@@ -27,8 +27,7 @@
                 {{ site.name }}, a physiotherapy clinic in {{ site.city }} led by {{ doctor.name }}, {{ t.intro }}
             </p>
             <div class="mt-8 flex flex-col gap-3 sm:flex-row">
-                <a href="/book" class="inline-flex h-14 items-center justify-center rounded-full bg-accent px-7 text-base font-semibold text-navy-900 shadow-glow transition hover:-translate-y-0.5 hover:brightness-105">Get appointment</a>
-                <a href="/clinic-visit" class="inline-flex h-14 items-center justify-center rounded-full border border-white/25 px-7 text-base font-semibold text-white transition hover:bg-white/10">Clinic visit</a>
+                <a href="{{ wa_link() }}" target="_blank" rel="noopener noreferrer" class="inline-flex h-14 items-center justify-center rounded-full bg-accent px-7 text-base font-semibold text-navy-900 shadow-glow transition hover:-translate-y-0.5 hover:brightness-105">Ask on WhatsApp</a>
             </div>
         </div>
     </div>
@@ -95,7 +94,7 @@
                 <p class="mt-1 text-sm text-slate-600">Book an assessment with {{ doctor.name }} — in clinic or online.</p>
             </div>
             <div class="flex flex-wrap gap-3">
-                <a href="/book" class="inline-flex h-12 items-center rounded-full bg-teal-600 px-6 text-sm font-bold text-white transition hover:bg-teal-700">Get appointment</a>
+                <a href="{{ wa_link() }}" target="_blank" rel="noopener noreferrer" class="inline-flex h-12 items-center rounded-full bg-teal-600 px-6 text-sm font-bold text-white transition hover:bg-teal-700">Ask on WhatsApp</a>
                 <a href="{{ url_for('contact') }}" class="inline-flex h-12 items-center rounded-full border border-teal-300 px-6 text-sm font-semibold text-teal-800 transition hover:bg-teal-100">Ask a question</a>
             </div>
         </div>
