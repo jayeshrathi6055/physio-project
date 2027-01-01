@@ -12,17 +12,17 @@
     <div class="relative mx-auto grid w-full max-w-7xl items-center gap-10 px-4 pb-16 pt-10 sm:px-6 sm:pb-20 sm:pt-12 lg:grid-cols-2 lg:gap-14 lg:px-8 lg:pb-24 lg:pt-16">
         <div>
             <p class="eyebrow !text-teal-300">Online physiotherapy consultation</p>
-            <h1 id="online-title" class="mt-3 text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl lg:text-6xl">
-                Your questions.<br><span class="text-accent">{{ doctor.name }}’s time.</span>
+            <h1 id="online-title" class="mt-3 text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl">
+                Expert physiotherapy advice from your home.<br><span class="text-accent">Anywhere in India and abroad.</span>
             </h1>
             <p class="mt-5 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg">
                 A one-to-one video appointment with {{ doctor.name }} ({{ doctor.title }}). Get consultation advice from the comfort of your home.
             </p>
-            <p class="mt-4 max-w-xl text-sm text-slate-400">For patients in India and abroad. Your applicable appointment fee is confirmed on WhatsApp before you pay.</p>
+            <p class="mt-4 max-w-xl text-sm text-slate-400">For patients in India and abroad. Consultation fee: <span class="font-semibold text-white">{{ online_consultation.fee.amount }} for {{ online_consultation.fee.duration }} ({{ online_consultation.fee.region }})</span>, confirmed on WhatsApp before you pay.</p>
 
             <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
                 <a href="{{ wa_link() }}" target="_blank" rel="noopener noreferrer" class="inline-flex h-14 items-center justify-center rounded-full bg-accent px-7 text-base font-semibold text-navy-900 shadow-glow transition hover:-translate-y-0.5 hover:brightness-105">Ask on WhatsApp →</a>
-                <a href="#consultation-faq" class="inline-flex h-14 items-center justify-center rounded-full border border-white/25 px-7 text-base font-semibold text-white transition hover:bg-white/10">Appointment FAQs</a>
+                <a href="#consultation-fee" class="inline-flex h-14 items-center justify-center rounded-full border border-white/25 px-7 text-base font-semibold text-white transition hover:bg-white/10">Fee &amp; inclusions</a>
             </div>
         </div>
 
@@ -40,14 +40,29 @@
     </div>
 </section>
 
-{# ───────────── Steps ───────────── #}
-<section class="py-12 sm:py-20 lg:py-24">
-    <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-        {{ section_heading("A simple first appointment", "From booking to", "conversation.") }}
+{# ───────────── What you get ───────────── #}
+<section class="py-12 sm:py-16 lg:py-20">
+    <div class="mx-auto w-full max-w-5xl px-4 sm:px-6 lg:px-8">
+        {{ section_heading("What you get", "What's in your", "consultation") }}
+        <ul class="mt-10 grid gap-4 sm:grid-cols-2">
+            {% for point in online_consultation.points %}
+                <li class="flex items-start gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-soft">
+                    <span aria-hidden="true" class="mt-0.5 grid size-7 shrink-0 place-items-center rounded-full bg-teal-50 text-sm font-bold text-teal-600">✓</span>
+                    <span class="text-slate-700">{{ point }}</span>
+                </li>
+            {% endfor %}
+        </ul>
+    </div>
+</section>
 
-        <ol class="mt-12 grid gap-6 md:grid-cols-3">
+{# ───────────── Steps ───────────── #}
+<section class="border-y border-slate-200 bg-white py-12 sm:py-20 lg:py-24">
+    <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+        {{ section_heading("How it works", "A simple first", "appointment") }}
+
+        <ol class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {% for step in online_consultation.steps %}
-                <li class="relative rounded-3xl border border-slate-200 bg-white p-7 shadow-soft">
+                <li class="relative rounded-3xl border border-slate-200 bg-slate-50 p-7">
                     <span class="absolute right-6 top-5 text-5xl font-black tabular-nums text-navy-100" aria-hidden="true">{{ '%02d' % loop.index }}</span>
                     <span class="relative grid size-14 place-items-center rounded-2xl bg-gradient-to-br from-teal-400 to-teal-600 text-xl font-bold text-white shadow-lift">{{ loop.index }}</span>
                     <h3 class="mt-6 text-lg font-semibold tracking-tight text-slate-900">{{ step.title }}</h3>
@@ -58,8 +73,54 @@
     </div>
 </section>
 
+{# ───────────── Fee and inclusions ───────────── #}
+{% set fee = online_consultation.fee %}
+<section id="consultation-fee" class="scroll-mt-24 py-12 sm:py-20 lg:py-24">
+    <div class="mx-auto w-full max-w-5xl px-4 sm:px-6 lg:px-8">
+        {{ section_heading("Fee & inclusions", "Clear fee,", "clear inclusions") }}
+
+        <div class="mt-10 rounded-3xl border border-slate-200 bg-white p-6 shadow-soft sm:p-8">
+            <p class="text-sm font-semibold uppercase tracking-wider text-slate-500">Online consultation · {{ fee.region }}</p>
+            <p class="mt-2 text-4xl font-extrabold tracking-tight text-slate-900">{{ fee.amount }} <span class="text-lg font-semibold text-slate-500">for {{ fee.duration }}</span></p>
+            <p class="mt-2 text-sm text-slate-500">{{ fee.international }}</p>
+
+            <div class="mt-8 grid gap-6 md:grid-cols-2">
+                <div class="rounded-2xl bg-teal-50 p-5">
+                    <h3 class="font-semibold text-slate-900">Included</h3>
+                    <ul class="mt-3 space-y-2 text-sm text-slate-700">
+                        {% for i in fee.included %}<li class="flex gap-2"><span aria-hidden="true" class="font-bold text-teal-600">✓</span>{{ i }}</li>{% endfor %}
+                    </ul>
+                </div>
+                <div class="rounded-2xl bg-slate-50 p-5">
+                    <h3 class="font-semibold text-slate-900">Separate services</h3>
+                    <ul class="mt-3 space-y-2 text-sm text-slate-700">
+                        {% for i in fee.separate %}<li class="flex gap-2"><span aria-hidden="true" class="text-slate-400">•</span>{{ i }}</li>{% endfor %}
+                    </ul>
+                </div>
+            </div>
+            <p class="mt-6 text-sm text-slate-600">{{ fee.addon }}</p>
+        </div>
+
+        <div class="mt-6 rounded-2xl border border-amber-200 bg-amber-50 p-5 text-sm text-slate-700">
+            <span class="font-semibold text-slate-900">An honest note: </span>{{ online_consultation.honest_note }}
+        </div>
+    </div>
+</section>
+
+{# ───────────── Tips for the call ───────────── #}
+<section class="border-y border-slate-200 bg-white py-12 sm:py-16">
+    <div class="mx-auto w-full max-w-4xl px-4 sm:px-6 lg:px-8">
+        {{ section_heading("Tips for the call", "Get the most from", "your consultation") }}
+        <ul class="mt-8 flex flex-wrap justify-center gap-2.5">
+            {% for tip in online_consultation.tips %}
+                <li class="inline-flex items-center rounded-full border border-slate-200 bg-slate-50 px-4 py-2 text-sm font-medium text-slate-800">{{ tip }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+</section>
+
 {# ───────────── FAQ ───────────── #}
-<section id="consultation-faq" class="scroll-mt-24 border-y border-slate-200 bg-white py-12 sm:py-20 lg:py-24">
+<section id="consultation-faq" class="scroll-mt-24 py-12 sm:py-20 lg:py-24">
     <div class="mx-auto w-full max-w-3xl px-4 sm:px-6 lg:px-8">
         {{ section_heading("Before you decide", "Clear answers.", "No guesswork.") }}
 
@@ -76,7 +137,6 @@
         </div>
 
         <div class="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm font-semibold text-teal-600">
-            <a href="/refunds" class="hover:underline">Read the refund policy</a>
             <a href="/contact" class="hover:underline">Contact the clinic</a>
         </div>
     </div>

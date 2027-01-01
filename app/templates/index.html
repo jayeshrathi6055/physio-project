@@ -1,7 +1,9 @@
 {% extends "base.html" %}
 {% from "macros.html" import portrait with context %}
 
-{% block title %}{{ doctor.name }} · {{ doctor.title }}{% endblock %}
+{% block title %}Physiotherapist in {{ site.city }} | Online Consultation & Home Visits | {{ doctor.name }}{% endblock %}
+{% block title_suffix %}{% endblock %}
+{% block meta_description %}Drug-free physiotherapy for back pain, neck pain, sciatica, joint and sports injuries with {{ doctor.name }} (PT). Clinic visits, home sessions in {{ site.city }} and online video consultation across India.{% endblock %}
 
 {% block content %}
 
@@ -13,25 +15,25 @@
                 {{ doctor.name }} ({{ doctor.title }})
             </span>
             <h1 id="hero-title" class="mt-4 text-balance text-4xl font-extrabold leading-[1.12] tracking-tight sm:text-5xl lg:text-6xl">
-                Expert Care for Your Health. Better Movement, <span class="text-accent">Better Life.</span>
+                Move better. <span class="text-accent">Live pain-free.</span>
             </h1>
             <p class="mt-5 max-w-xl text-pretty text-base leading-relaxed text-slate-300 sm:text-lg">
-                Have pain or a movement concern? Talk directly with {{ doctor.name }} about what you’re feeling
-                and take an informed next step towards moving better.
+                Personal physiotherapy care from {{ doctor.name }} ({{ doctor.title }}):
+                at home in {{ site.city }}, at the clinic, or online from anywhere.
             </p>
 
             <dl class="mt-7 grid max-w-md grid-cols-3 gap-3">
                 <div class="glass rounded-2xl p-3 sm:p-4">
-                    <dt class="text-base font-extrabold text-accent sm:text-2xl">Expert</dt>
-                    <dd class="mt-0.5 text-[11px] text-slate-300 sm:text-xs">Focused care</dd>
+                    <dt class="text-base font-extrabold text-accent sm:text-2xl">1:1</dt>
+                    <dd class="mt-0.5 text-[11px] text-slate-300 sm:text-xs">Care with your physiotherapist</dd>
                 </div>
                 <div class="glass rounded-2xl p-3 sm:p-4">
-                    <dt class="text-base font-extrabold text-accent sm:text-2xl">1:1</dt>
-                    <dd class="mt-0.5 text-[11px] text-slate-300 sm:text-xs">With the doctor</dd>
+                    <dt class="text-base font-extrabold text-accent sm:text-2xl">Home</dt>
+                    <dd class="mt-0.5 text-[11px] text-slate-300 sm:text-xs">Visits in {{ site.city }}</dd>
                 </div>
                 <div class="glass rounded-2xl p-3 sm:p-4">
                     <dt class="text-base font-extrabold text-accent sm:text-2xl">Online</dt>
-                    <dd class="mt-0.5 text-[11px] text-slate-300 sm:text-xs">Join from home</dd>
+                    <dd class="mt-0.5 text-[11px] text-slate-300 sm:text-xs">Consultation, India and abroad</dd>
                 </div>
             </dl>
 
@@ -92,24 +94,48 @@
     </ul>
 </div>
 
+{# ───────────── Three ways to get care ───────────── #}
+<section aria-labelledby="ways-heading" class="pt-4 sm:pt-8 lg:pt-4">
+    <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="mx-auto max-w-2xl text-center">
+            <p class="eyebrow">Choose how you want care</p>
+            <h2 id="ways-heading" class="mt-3 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">Three Ways To <span class="text-teal-500">Get Care</span></h2>
+        </div>
+        <div class="mt-10 grid gap-5 md:grid-cols-3">
+            {% for c in care_options %}
+                <div class="flex h-full flex-col rounded-3xl border border-slate-200 bg-white p-7 shadow-soft">
+                    <span class="grid size-12 place-items-center rounded-2xl bg-gradient-to-br from-teal-400 to-teal-600 text-lg font-bold text-white shadow-lift">{{ loop.index }}</span>
+                    <h3 class="mt-5 text-xl font-semibold tracking-tight text-slate-900">{{ c.title }}{% if c.show_city %} <span class="text-slate-400">({{ site.city }})</span>{% endif %}</h3>
+                    <p class="mt-2 flex-1 text-sm leading-relaxed text-slate-500">{{ c.blurb }}</p>
+                    {% if c.href %}
+                        <a href="{{ c.href }}" class="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-teal-600 transition-all hover:gap-2.5">{{ c.cta_label }} <span aria-hidden="true">→</span></a>
+                    {% else %}
+                        <a href="{{ wa_link(c.wa_message) }}" target="_blank" rel="noopener noreferrer" class="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-teal-600 transition-all hover:gap-2.5">{{ c.cta_label }} <span aria-hidden="true">→</span></a>
+                    {% endif %}
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
 {# ───────────── Specialties ───────────── #}
 <section id="specialties" class="py-12 sm:py-20 lg:py-24">
     <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
         <div class="mx-auto max-w-2xl text-center">
-            <p class="eyebrow">Our Specialties</p>
+            <p class="eyebrow">Conditions We Treat</p>
             <h2 class="mt-3 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">How We Can <span class="text-teal-500">Help You</span></h2>
             <p class="mx-auto mt-4 max-w-prose text-slate-500">We treat the root cause of your pain and help you get back to your active life.</p>
         </div>
 
         <div class="mt-10 grid gap-4 sm:mt-12 sm:grid-cols-2 lg:grid-cols-3">
             {% for s in specialties %}
-                <a href="{{ s.href }}"
+                <a {% if s.href %}href="{{ s.href }}"{% else %}href="{{ wa_link(s.wa_message) }}" target="_blank" rel="noopener noreferrer"{% endif %}
                    class="group flex items-start gap-4 rounded-2xl border border-slate-200 bg-white p-5 transition hover:-translate-y-0.5 hover:shadow-lift focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">
                     <span class="grid size-11 shrink-0 place-items-center rounded-2xl bg-teal-50 font-mono text-sm font-bold text-teal-600">{{ '%02d' % loop.index }}</span>
                     <span class="min-w-0 flex-1">
                         <span class="block text-base font-semibold tracking-tight text-slate-900">{{ s.title }}</span>
                         <span class="mt-1 block text-sm leading-snug text-slate-500">{{ s.blurb }}</span>
-                        <span class="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-teal-600 transition-all group-hover:gap-2">Learn more <span aria-hidden="true">→</span></span>
+                        <span class="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-teal-600 transition-all group-hover:gap-2">{{ 'Learn more' if s.href else 'Ask on WhatsApp' }} <span aria-hidden="true">→</span></span>
                     </span>
                 </a>
             {% endfor %}
@@ -157,6 +183,14 @@
                         <li class="inline-flex items-center rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-sm font-medium backdrop-blur">{{ badge }}</li>
                     {% endfor %}
                 </ul>
+                {% if doctor.years or doctor.patients or site.rating or doctor.registration_no %}
+                <dl class="mt-7 flex flex-wrap gap-x-8 gap-y-4">
+                    {% if doctor.years %}<div><dd class="text-2xl font-bold text-accent">{{ doctor.years }}</dd><dt class="text-sm text-slate-300">Years experience</dt></div>{% endif %}
+                    {% if doctor.patients %}<div><dd class="text-2xl font-bold text-accent">{{ doctor.patients }}</dd><dt class="text-sm text-slate-300">Patients treated</dt></div>{% endif %}
+                    {% if site.rating %}<div><dd class="text-2xl font-bold text-accent">{{ site.rating }}/5</dd><dt class="text-sm text-slate-300">Google rating</dt></div>{% endif %}
+                    {% if doctor.registration_no %}<div><dd class="text-2xl font-bold text-accent">{{ doctor.registration_no }}</dd><dt class="text-sm text-slate-300">Registration no.</dt></div>{% endif %}
+                </dl>
+                {% endif %}
                 <a href="/about" class="mt-7 inline-flex items-center gap-1.5 text-sm font-semibold text-accent underline-offset-4 transition-colors hover:text-teal-300 hover:underline">
                     More about {{ doctor.short_name }} <span aria-hidden="true">→</span>
                 </a>
@@ -165,27 +199,19 @@
     </div>
 </section>
 
-{# ───────────── Testimonials & stats ───────────── #}
+{# ───────────── Patient stories (renders only when real reviews are added to site.json) ───────────── #}
+{% if testimonials %}
 <section class="border-y border-slate-200 bg-white py-12 sm:py-20 lg:py-24">
     <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
         <div class="mx-auto max-w-2xl text-center">
             <p class="eyebrow">Patient Stories</p>
-            <h2 class="mt-3 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">Trusted By <span class="text-teal-500">Thousands</span></h2>
-            <p class="mx-auto mt-4 max-w-prose text-slate-500">Years of evidence-based care, measured in real recoveries — not just appointments.</p>
+            <h2 class="mt-3 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">What Our <span class="text-teal-500">Patients Say</span></h2>
         </div>
-
-        <dl class="mx-auto mt-10 grid max-w-3xl grid-cols-2 gap-4 sm:grid-cols-4">
-            <div class="rounded-2xl bg-slate-50 p-5 text-center"><dd class="text-2xl font-bold text-slate-900">{{ doctor.patients }}</dd><dt class="mt-1 text-sm text-slate-500">Patients Treated</dt></div>
-            <div class="rounded-2xl bg-slate-50 p-5 text-center"><dd class="text-2xl font-bold text-slate-900">{{ doctor.years }}</dd><dt class="mt-1 text-sm text-slate-500">Years Experience</dt></div>
-            <div class="rounded-2xl bg-slate-50 p-5 text-center"><dd class="text-2xl font-bold text-slate-900">{{ site.rating }}/5</dd><dt class="mt-1 text-sm text-slate-500">Google Rating</dt></div>
-            <div class="rounded-2xl bg-slate-50 p-5 text-center"><dd class="text-2xl font-bold text-slate-900">{{ site.review_count }}</dd><dt class="mt-1 text-sm text-slate-500">Reviews</dt></div>
-        </dl>
 
         <div class="mt-10 grid gap-6 md:grid-cols-3">
             {% for t in testimonials %}
                 <figure class="flex h-full flex-col rounded-3xl border border-slate-200 bg-white p-6 shadow-soft">
-                    <div class="flex items-center gap-0.5 text-amber-400" role="img" aria-label="5 out of 5 stars">★★★★★</div>
-                    <blockquote class="mt-4 flex-1 text-pretty leading-relaxed text-slate-800">“{{ t.quote }}”</blockquote>
+                    <blockquote class="flex-1 text-pretty leading-relaxed text-slate-800">“{{ t.quote }}”</blockquote>
                     <figcaption class="mt-6 flex flex-wrap items-center gap-x-2 gap-y-1">
                         <cite class="font-semibold not-italic text-slate-900">{{ t.name }}</cite>
                         <span class="text-sm text-slate-500">{{ t.place }}</span>
@@ -194,8 +220,10 @@
                 </figure>
             {% endfor %}
         </div>
+        <p class="mt-6 text-center text-xs text-slate-500">Individual results vary. These are patient experiences, not a guarantee of outcome.</p>
     </div>
 </section>
+{% endif %}
 
 {# ───────────── How it works ───────────── #}
 <section id="how" class="scroll-mt-20 py-12 sm:py-20 lg:py-24">
@@ -271,10 +299,11 @@
     <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
         <div class="relative overflow-hidden rounded-3xl bg-[#153e35] px-6 py-10 text-center shadow-lift sm:px-10 sm:py-12">
             <div aria-hidden="true" class="glow-teal pointer-events-none absolute -left-20 -top-24 h-64 w-64 opacity-40"></div>
-            <h2 id="closing-cta-heading" class="relative text-2xl font-bold tracking-tight text-white sm:text-3xl">Ready to talk about your next step?</h2>
-            <p class="relative mx-auto mt-2 max-w-md text-white/85">Message {{ doctor.name }} on WhatsApp to book a consultation or ask a question first.</p>
+            <h2 id="closing-cta-heading" class="relative text-2xl font-bold tracking-tight text-white sm:text-3xl">Ready to take the first step?</h2>
+            <p class="relative mx-auto mt-2 max-w-md text-white/85">Book an online consult, request a home visit, or ask us on WhatsApp first.</p>
             <div class="relative mt-7 flex flex-wrap items-center justify-center gap-3">
                 <a href="{{ wa_link() }}" target="_blank" rel="noopener noreferrer" class="inline-flex h-12 items-center rounded-full bg-white px-7 text-base font-semibold text-navy-900 shadow-lift transition hover:-translate-y-0.5">Ask on WhatsApp</a>
+                <a href="{{ wa_link("Hi, I'd like to request a home physiotherapy visit.") }}" target="_blank" rel="noopener noreferrer" class="inline-flex h-12 items-center rounded-full border border-white/30 px-7 text-base font-semibold text-white transition hover:bg-white/10">Request home visit</a>
             </div>
         </div>
     </div>

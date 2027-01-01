@@ -22,11 +22,11 @@ _site = load_site_config()
 def wa_link(message: str = "") -> str:
     """Build a wa.me chat link for the clinic's WhatsApp number.
 
-    With no message, a default "book an appointment" greeting is prefilled.
+    With no message, a default "book a physiotherapy appointment" greeting is prefilled.
     Usage in templates: {{ wa_link() }} or {{ wa_link("Hi, I have a question") }}
     """
     number = "".join(ch for ch in _site["site"]["whatsapp"] if ch.isdigit())
-    text = message or f"Hi, I'd like to book an appointment with {_site['doctor']['name']}."
+    text = message or f"Hi {_site['doctor']['short_name']}, I'd like to book a physiotherapy appointment."
     return f"https://wa.me/{number}?text={quote(text)}"
 
 

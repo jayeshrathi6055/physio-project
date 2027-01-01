@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% from "macros.html" import section_heading with context %}
 
-{% block title %}Contact {{ site.name }}{% endblock %}
+{% block title %}Contact &amp; Directions in {{ site.city }}{% endblock %}
 {% block meta_description %}Phone, email, WhatsApp, opening hours and directions for {{ site.name }} in {{ site.city }}.{% endblock %}
 
 {% block content %}
@@ -59,11 +59,21 @@
                             </span>
                             <span><span class="block text-xs font-semibold uppercase tracking-wider text-slate-500">Opening hours</span><span class="mt-0.5 block text-slate-800">{{ site.hours_detail }}</span></span>
                         </div>
+                        {% if contact.home_visits %}
+                        <div class="flex items-start gap-4">
+                            <span aria-hidden="true" class="grid size-11 shrink-0 place-items-center rounded-2xl bg-teal-50 text-teal-600">
+                                <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg>
+                            </span>
+                            <span><span class="block text-xs font-semibold uppercase tracking-wider text-slate-500">Home visits in {{ site.city }}</span><span class="mt-0.5 block text-slate-800">{{ contact.home_visits }}</span>{% if contact.home_visit_areas %}<span class="mt-1 block text-sm text-slate-500">Areas: {{ contact.home_visit_areas | join(", ") }}</span>{% endif %}</span>
+                        </div>
+                        {% endif %}
                     </address>
 
                     <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-                        <a href="https://wa.me/{{ site.whatsapp }}?text=Hi%2C%20I%20found%20you%20on%20your%20website%20and%20I%20have%20a%20question." target="_blank" rel="noopener noreferrer"
+                        <a href="{{ wa_link() }}" target="_blank" rel="noopener noreferrer"
                            class="inline-flex h-12 items-center justify-center rounded-full bg-teal-600 px-6 text-sm font-bold text-white transition hover:bg-teal-700">WhatsApp us</a>
+                        <a href="tel:{{ site.phone_href }}"
+                           class="inline-flex h-12 items-center justify-center rounded-full border border-slate-300 px-6 text-sm font-semibold text-slate-800 transition hover:bg-slate-50">Call {{ site.phone }}</a>
                     </div>
 
                     {# Optional registered-business block: only renders values that are filled in #}

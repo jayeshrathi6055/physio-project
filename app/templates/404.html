@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}Page not found{% endblock %}
+{% block meta_description %}The page you were looking for could not be found.{% endblock %}
+{% block head_extra %}<meta name="robots" content="noindex">{% endblock %}
+
+{% block content %}
+<section class="relative overflow-hidden bg-navy-900 text-white" aria-labelledby="notfound-title">
+    <div aria-hidden="true" class="glow-teal pointer-events-none absolute -right-24 -top-24 h-96 w-96 opacity-50"></div>
+    <div class="relative mx-auto w-full max-w-3xl px-4 py-20 text-center sm:px-6 sm:py-28 lg:px-8">
+        <p class="eyebrow !text-teal-300">Error 404</p>
+        <h1 id="notfound-title" class="mt-3 text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl">
+            This page <span class="text-accent">could not be found.</span>
+        </h1>
+        <p class="mx-auto mt-5 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg">
+            The link may be old or mistyped. You can head back to the home page, browse our treatments, or message us on WhatsApp and we will help.
+        </p>
+        <div class="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+            <a href="{{ url_for('home') }}" class="inline-flex h-14 items-center justify-center rounded-full bg-accent px-7 text-base font-semibold text-navy-900 shadow-glow transition hover:-translate-y-0.5 hover:brightness-105">Go to home page</a>
+            <a href="{{ url_for('services') }}" class="inline-flex h-14 items-center justify-center rounded-full border border-white/25 px-7 text-base font-semibold text-white transition hover:bg-white/10">View treatments</a>
+            <a href="{{ wa_link() }}" target="_blank" rel="noopener noreferrer" class="inline-flex h-14 items-center justify-center rounded-full px-7 text-base font-semibold text-white transition hover:bg-white/10">Ask on WhatsApp</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

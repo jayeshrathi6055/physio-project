@@ -39,9 +39,9 @@
     <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
         {{ section_heading("Qualifications & Credentials", "Qualified, registered and", "experienced", about.credentials_intro) }}
 
-        <ul class="mt-10 grid gap-4 md:grid-cols-3">
+        <ul class="mt-10 flex flex-wrap justify-center gap-4">
             {% for c in about.credentials %}
-                <li class="flex gap-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-soft">
+                <li class="flex w-full gap-4 rounded-2xl md:w-[calc(50%-0.5rem)] lg:w-[calc(33.333%-0.7rem)] border border-slate-200 bg-white p-6 shadow-soft">
                     <span class="grid size-11 shrink-0 place-items-center rounded-2xl bg-teal-50 text-lg font-bold text-teal-600" aria-hidden="true">✓</span>
                     <div>
                         <h3 class="font-semibold text-slate-900">{{ c.title }}</h3>
@@ -49,6 +49,15 @@
                     </div>
                 </li>
             {% endfor %}
+            {% if doctor.registration_no %}
+                <li class="flex w-full gap-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-soft md:w-[calc(50%-0.5rem)] lg:w-[calc(33.333%-0.7rem)]">
+                    <span class="grid size-11 shrink-0 place-items-center rounded-2xl bg-teal-50 text-lg font-bold text-teal-600" aria-hidden="true">✓</span>
+                    <div>
+                        <h3 class="font-semibold text-slate-900">Registration no.</h3>
+                        <p class="mt-1.5 text-sm text-slate-500">{{ doctor.registration_no }}</p>
+                    </div>
+                </li>
+            {% endif %}
         </ul>
         <p class="mx-auto mt-6 max-w-2xl text-center text-sm text-slate-500">{{ about.credentials_note }}</p>
     </div>
@@ -69,6 +78,19 @@
             {% endfor %}
         </ul>
         <p class="mt-8 text-center text-sm font-medium text-teal-700">Reviewed by {{ doctor.name }}, {{ doctor.title }}</p>
+    </div>
+</section>
+
+{# ───────────── Who we help ───────────── #}
+<section class="py-12 sm:py-16">
+    <div class="mx-auto w-full max-w-4xl px-4 text-center sm:px-6 lg:px-8">
+        {{ section_heading("Who We Help", "Care for every", "stage of life") }}
+        <ul class="mt-8 flex flex-wrap justify-center gap-2.5">
+            {% for w in about.who_we_help %}
+                <li class="inline-flex items-center rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-800 shadow-soft">{{ w }}</li>
+            {% endfor %}
+        </ul>
+        {% if about.languages %}<p class="mt-6 text-sm text-slate-500">Languages: <span class="font-medium text-slate-800">{{ about.languages }}</span></p>{% endif %}
     </div>
 </section>
 
@@ -93,17 +115,19 @@
     </div>
 </section>
 
-{# ───────────── Stats ───────────── #}
+{# ───────────── Stats (each figure shows only when filled in site.json) ───────────── #}
+{% if doctor.years or doctor.patients or site.rating or about.recommendation %}
 <section class="bg-navy-900 py-12 text-white sm:py-16">
     <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-        <dl class="grid grid-cols-2 gap-8 text-center lg:grid-cols-4">
-            <div><dd class="text-3xl font-extrabold text-accent sm:text-4xl">{{ doctor.years }}</dd><dt class="mt-1 text-sm text-slate-300">Years of experience</dt></div>
-            <div><dd class="text-3xl font-extrabold text-accent sm:text-4xl">{{ doctor.patients }}</dd><dt class="mt-1 text-sm text-slate-300">Patients treated</dt></div>
-            <div><dd class="text-3xl font-extrabold text-accent sm:text-4xl">{{ site.rating }} <span class="text-amber-400">★</span></dd><dt class="mt-1 text-sm text-slate-300">Average patient rating</dt></div>
-            <div><dd class="text-3xl font-extrabold text-accent sm:text-4xl">{{ about.recommendation }}</dd><dt class="mt-1 text-sm text-slate-300">Patient recommendation</dt></div>
+        <dl class="flex flex-wrap justify-center gap-x-14 gap-y-8 text-center">
+            {% if doctor.years %}<div><dd class="text-3xl font-extrabold text-accent sm:text-4xl">{{ doctor.years }}</dd><dt class="mt-1 text-sm text-slate-300">Years of experience</dt></div>{% endif %}
+            {% if doctor.patients %}<div><dd class="text-3xl font-extrabold text-accent sm:text-4xl">{{ doctor.patients }}</dd><dt class="mt-1 text-sm text-slate-300">Patients treated</dt></div>{% endif %}
+            {% if site.rating %}<div><dd class="text-3xl font-extrabold text-accent sm:text-4xl">{{ site.rating }} <span class="text-amber-400">★</span></dd><dt class="mt-1 text-sm text-slate-300">Average patient rating</dt></div>{% endif %}
+            {% if about.recommendation %}<div><dd class="text-3xl font-extrabold text-accent sm:text-4xl">{{ about.recommendation }}</dd><dt class="mt-1 text-sm text-slate-300">Patient recommendation</dt></div>{% endif %}
         </dl>
     </div>
 </section>
+{% endif %}
 
 {# ───────────── CTA ───────────── #}
 <section class="py-12 sm:py-20 lg:py-24">

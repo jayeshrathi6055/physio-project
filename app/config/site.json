@@ -1,17 +1,18 @@
 {
   "site": {
-    "name": "Your Clinic Name",
+    "name": "CKS Motion matrix",
     "copyright_year": 2027,
+    "url": "",
     "tagline": "Modern care, one WhatsApp message away.",
-    "city": "Your City",
+    "city": "Jaipur",
     "hours": "Mon–Sat 10AM–7PM",
-    "phone": "+91 00000 00000",
-    "phone_href": "+910000000000",
-    "whatsapp": "910000000000",
+    "phone": "+91 73001 12790",
+    "phone_href": "+917300112790",
+    "whatsapp": "917300112790",
     "email": "hello@example.com",
     "address": "Clinic address line, City, State, PIN",
-    "rating": "4.9",
-    "review_count": "250+",
+    "rating": "",
+    "review_count": "",
     "nav_links": [
       {
         "key": "home",
@@ -55,92 +56,119 @@
     "short_name": "Dr. Komal",
     "initials": "KS",
     "title": "Physiotherapist",
-    "credentials": "BPT, MPT",
+    "credentials": "BPT, MPT (Neurology)",
     "headline": "Spine & Pain Expert",
-    "years": "10+",
-    "patients": "Thousands",
+    "years": "",
+    "patients": "",
     "photo": "images/komal_photo.jpg",
-    "bio": "Add a short, warm introduction here: how long you have practised, the conditions you treat, and your approach to care.",
+    "bio": "She helps patients recover from back, neck and joint pain, sports injuries and post-surgery weakness through hands-on therapy and guided exercise. Every plan starts with finding the cause of your problem, not just treating the pain, and is built around your condition, age and lifestyle.",
     "badges": [
-      "BPT, MPT",
-      "10+ years",
-      "1:1 consultations"
-    ]
+      "BPT, MPT (Neurology)",
+      "1:1 care",
+      "Home visits",
+      "Online across India"
+    ],
+    "registration_no": ""
   },
   "specialties": [
     {
-      "title": "Slip Disc / Disc Herniation",
-      "blurb": "Non-surgical treatment for slip disc & nerve compression",
-      "href": "/services/slip-disc"
-    },
-    {
-      "title": "Sciatica Pain",
-      "blurb": "Relief from nerve pain, tingling & radiating pain",
-      "href": "/services/sciatica"
-    },
-    {
-      "title": "Neck Pain / Cervical",
-      "blurb": "For neck stiffness, shoulder & arm pain",
-      "href": "/services/neck-pain"
-    },
-    {
-      "title": "Lower Back Pain",
-      "blurb": "Chronic back pain, muscle spasm & posture",
+      "title": "Back Pain & Slip Disc",
+      "blurb": "Relief from lower back pain, muscle spasm and disc problems",
       "href": "/services/back-pain"
     },
     {
-      "title": "Sports Injury",
-      "blurb": "Injury rehab, strength & performance",
+      "title": "Neck Pain & Cervical Spondylosis",
+      "blurb": "Stiffness, headaches, shoulder and arm pain",
+      "href": "/services/neck-pain"
+    },
+    {
+      "title": "Sciatica",
+      "blurb": "Leg pain, tingling and numbness",
+      "href": "/services/sciatica"
+    },
+    {
+      "title": "Knee, Hip & Joint Pain",
+      "blurb": "Arthritis, ligament problems and stiffness",
+      "wa_message": "Hi, I'd like to ask about physiotherapy for knee, hip or joint pain."
+    },
+    {
+      "title": "Shoulder Pain & Frozen Shoulder",
+      "blurb": "Pain and stiffness that limit shoulder movement",
+      "href": "/services/frozen-shoulder"
+    },
+    {
+      "title": "Sports Injury Rehabilitation",
+      "blurb": "Injury rehab, strength and return to sport",
       "href": "/services/sports-injury"
     },
     {
       "title": "Post-Surgery Rehabilitation",
-      "blurb": "Pre & post-operative recovery",
+      "blurb": "Knee or hip replacement, fracture, spine surgery",
       "href": "/services/post-surgery-rehab"
+    },
+    {
+      "title": "Neurological Physiotherapy",
+      "blurb": "Stroke, paralysis and balance problems",
+      "wa_message": "Hi, I'd like to ask about neurological physiotherapy."
+    },
+    {
+      "title": "Posture & Desk-Job Problems",
+      "blurb": "Neck, shoulder and back strain from long hours of sitting",
+      "wa_message": "Hi, I'd like to ask about physiotherapy for posture and desk-job problems."
+    },
+    {
+      "title": "Women's Health, Pre/Post-natal",
+      "blurb": "Physiotherapy before and after childbirth",
+      "wa_message": "Hi, I'd like to ask about women's health and pre/post-natal physiotherapy."
+    },
+    {
+      "title": "Pediatric Care",
+      "blurb": "Delayed milestones, CP and autism",
+      "wa_message": "Hi, I'd like to ask about pediatric physiotherapy."
     }
   ],
   "highlights": [
     {
-      "title": "Specialist Care",
-      "blurb": "Focused expertise in your condition"
+      "title": "Thorough Assessment",
+      "blurb": "We find the cause, not just treat the pain"
     },
     {
-      "title": "Advanced Rehabilitation",
-      "blurb": "Active, movement-based therapy"
+      "title": "Drug-free Care",
+      "blurb": "Non-surgical approach where clinically appropriate"
     },
     {
-      "title": "Personalized Care",
-      "blurb": "Tailored to your condition"
+      "title": "Personalised Plan",
+      "blurb": "Based on your condition, age and lifestyle"
     },
     {
-      "title": "Clear Next Steps",
-      "blurb": "Discuss your care options"
+      "title": "Active Rehabilitation",
+      "blurb": "Exercise and movement-based recovery"
     },
     {
-      "title": "Online Consultation",
-      "blurb": "Care from anywhere"
+      "title": "Care Wherever You Are",
+      "blurb": "Home, clinic or video"
     },
     {
-      "title": "Safe & Effective",
-      "blurb": "Non-surgical, drug-free"
+      "title": "Clear Communication",
+      "blurb": "Honest advice on sessions and cost before you start"
     }
   ],
   "journey": [
     {
       "title": "Share Your Details",
-      "blurb": "Fill a simple form & upload reports"
+      "blurb": "Message us on WhatsApp and share your reports if you have them"
     },
     {
       "title": "Expert Evaluation",
-      "blurb": "The doctor reviews your case"
+      "blurb": "The doctor reviews your case and assesses your condition"
     },
     {
-      "title": "Discuss Next Steps",
-      "blurb": "Understand the options for your concern"
+      "title": "Your Plan",
+      "blurb": "A clear explanation of the problem, the options, the expected number of sessions and the fee"
     },
     {
-      "title": "Choose Further Care",
-      "blurb": "Discuss how you would like to continue"
+      "title": "Treatment & Progress",
+      "blurb": "Sessions at home, clinic or online, with regular progress checks"
     }
   ],
   "how_it_works": [
@@ -157,96 +185,105 @@
       "blurb": "We confirm your appointment on WhatsApp, with the meeting link for online consultations."
     }
   ],
-  "testimonials": [
-    {
-      "quote": "Sample review text. Replace with a real patient testimonial.",
-      "name": "Patient Name",
-      "place": "City",
-      "tag": "Condition"
-    },
-    {
-      "quote": "Sample review text. Replace with a real patient testimonial.",
-      "name": "Patient Name",
-      "place": "City",
-      "tag": "Condition"
-    },
-    {
-      "quote": "Sample review text. Replace with a real patient testimonial.",
-      "name": "Patient Name",
-      "place": "City",
-      "tag": "Condition"
-    }
-  ],
+  "testimonials": [],
   "faqs": [
     {
       "q": "What is included in an online consultation?",
-      "a": "A one-to-one video call with the doctor to discuss your concern and seek advice. Your applicable fee is confirmed on WhatsApp before you pay. Treatment plans and follow-ups are separate."
+      "a": "A one-to-one video call of 30 minutes with the doctor to discuss your concern and next steps. A personalised treatment plan, exercise videos, treatment sessions and follow-ups are separate services."
     },
     {
       "q": "Do I need a doctor's referral?",
-      "a": "No referral is needed. Message us on WhatsApp to book an assessment."
+      "a": "No. You can book directly. If you need a medical opinion or tests, we will tell you."
     },
     {
       "q": "How many sessions will I need?",
-      "a": "It depends on your condition and how long you have had it. After your first assessment you will get a clear plan with the expected number of sessions."
+      "a": "It depends on your condition and how long you have had it. After your assessment we share an honest estimate of sessions and cost."
+    },
+    {
+      "q": "Do you offer home visits?",
+      "a": "Yes. Send us your area on WhatsApp and we will confirm availability, timing and fee."
+    },
+    {
+      "q": "What should I keep ready for a home session?",
+      "a": "A clear space, comfortable clothing, any reports or prescriptions, and a family member if the patient needs help."
+    },
+    {
+      "q": "Does online physiotherapy really work?",
+      "a": "It works well for assessment, advice, guided exercises and follow-up. Some conditions need a hands-on examination, and we will tell you honestly if that is the case."
     },
     {
       "q": "What are your fees?",
-      "a": "We confirm the exact amount on WhatsApp before you pay."
+      "a": "The exact fee is confirmed on WhatsApp before you pay. The online consultation fee is shown on the Online Consultation page."
     },
     {
       "q": "What if I need to reschedule or cancel?",
       "a": "Message us on WhatsApp. With 24 hours' notice you get free rescheduling or a full refund."
     },
     {
-      "q": "Is my health information kept private?",
-      "a": "Yes. Your records are confidential and used only for your care, billing and appointment messages."
+      "q": "Is my health information private?",
+      "a": "Yes. Your records are confidential and used only for your care, billing and appointment messages. We never sell your data."
+    },
+    {
+      "q": "Do you treat after surgery?",
+      "a": "Yes, we provide pre- and post-operative rehabilitation after your surgeon clears you for physiotherapy."
     }
   ],
   "about": {
-    "intro": "Add a short professional introduction here: your clinic, the areas you focus on, your qualifications and years of practice, and the kind of care patients can expect.",
+    "intro": "A physiotherapist (BPT, MPT – Neurology) who helps patients recover from back, neck and joint pain, sports injuries and post-surgery weakness. The focus is on treating the cause, teaching you how to manage it, and building long-term strength, at home, at the clinic or online.",
     "badges": [
-      "BPT, MPT",
-      "10+ years",
-      "Thousands of patients",
+      "BPT, MPT (Neurology)",
+      "Home, clinic & online care",
+      "Hindi & English",
       "Non-surgical care"
     ],
-    "credentials_intro": "Add a sentence about your formal training, your registration and the principles your care is built on.",
+    "credentials_intro": "Formal training in physiotherapy, with a postgraduate specialisation in neurology.",
     "credentials": [
       {
         "title": "BPT — Bachelor of Physiotherapy",
-        "blurb": "Core clinical foundation in musculoskeletal and neuro rehabilitation."
+        "blurb": "Core clinical foundation in musculoskeletal and neurological rehabilitation."
       },
       {
-        "title": "MPT — Master of Physiotherapy",
-        "blurb": "Specialisation in orthopaedic and spine physiotherapy."
-      },
-      {
-        "title": "10+ years of clinical practice",
-        "blurb": "Hands-on experience across spine, sports and post-surgical recovery."
+        "title": "MPT (Neurology) — Master of Physiotherapy",
+        "blurb": "Postgraduate specialisation in neurological physiotherapy."
       }
     ],
-    "credentials_note": "Degrees, years of experience and the council registration number are shown for transparency and can be confirmed with the clinic on request.",
-    "approach_intro": "Describe your overall philosophy of care in two or three sentences.",
+    "credentials_note": "Qualifications are shown for transparency and can be confirmed with the clinic on request.",
+    "approach_intro": "Every plan begins with a thorough assessment and is built around you: your condition, age, lifestyle and goals.",
     "approach": [
       {
-        "title": "Root-cause assessment, not just symptom relief",
-        "blurb": "Every plan starts with a detailed clinical assessment to find why the pain is there — posture, movement patterns, muscle imbalance or nerve involvement — so the source is treated, not only the symptom."
+        "title": "Assessment",
+        "blurb": "A detailed clinical assessment to find why the pain is there: posture, movement patterns, muscle imbalance or nerve involvement. The source is treated, not only the symptom."
       },
       {
-        "title": "Non-surgical, conservative first",
-        "blurb": "Most spine, joint and soft-tissue conditions respond well to structured physiotherapy. The aim is to recover and return to activity without surgery wherever it is clinically appropriate."
+        "title": "Hands-on therapy",
+        "blurb": "Manual techniques to ease pain, stiffness and muscle tightness where clinically appropriate."
       },
       {
-        "title": "Evidence-based rehabilitation",
-        "blurb": "Manual therapy, modern modalities and graded exercise are combined according to current physiotherapy evidence, then progressed as you improve — no one-size-fits-all protocols."
+        "title": "Exercise therapy",
+        "blurb": "Guided, progressive exercise to restore strength, movement and confidence, so recovery lasts."
       },
       {
-        "title": "Personalised plans you can follow",
-        "blurb": "You leave with a clear home programme and milestones. Progress is tracked at each visit and the plan is adjusted so recovery stays on schedule."
+        "title": "Posture & ergonomic advice",
+        "blurb": "Practical changes to how you sit, work, lift and move every day, to prevent the problem returning."
+      },
+      {
+        "title": "Home exercise guidance",
+        "blurb": "A clear home programme you can follow between sessions, with progress reviews along the way."
+      },
+      {
+        "title": "Clear communication",
+        "blurb": "Honest advice on the expected number of sessions and the cost before you start."
       }
     ],
-    "recommendation": "High"
+    "recommendation": "",
+    "who_we_help": [
+      "Office workers",
+      "Homemakers",
+      "Seniors",
+      "Athletes",
+      "Post-surgery patients"
+    ],
+    "languages": "Hindi, English"
   },
   "treatments": [
     {
@@ -288,7 +325,15 @@
           "q": "When should I be worried about my back pain?",
           "a": "Seek urgent medical care if you lose bladder or bowel control, notice numbness around the groin, or have rapidly worsening leg weakness. These are rare warning signs. For typical radiating back pain, a physiotherapy assessment is a sensible first step."
         }
-      ]
+      ],
+      "causes": [
+        "Age-related wear of the spinal discs",
+        "Lifting heavy loads, or twisting while bending",
+        "Long hours of sitting with poor posture",
+        "Weak core and back muscles",
+        "A sudden injury or strain"
+      ],
+      "recovery": "Many patients notice relief within a few weeks, while full recovery and strengthening can take a few months."
     },
     {
       "title": "Sciatica Pain",
@@ -329,7 +374,15 @@
           "q": "Do I need an MRI before treatment?",
           "a": "Not always. Most sciatica can be assessed and managed clinically. Imaging is usually reserved for severe, persistent or worsening cases, or when warning signs are present."
         }
-      ]
+      ],
+      "causes": [
+        "A slipped disc pressing on a spinal nerve",
+        "Tight or irritated muscles around the nerve, such as the piriformis",
+        "Narrowing of the spinal canal with age",
+        "Long sitting, poor posture or heavy lifting",
+        "Injury or inactivity"
+      ],
+      "recovery": "Many patients start to feel better within a few weeks, with strengthening continuing over a few months."
     },
     {
       "title": "Neck & Cervical Pain",
@@ -370,6 +423,21 @@
           "q": "How can I prevent neck pain from coming back?",
           "a": "Regular movement breaks, a well-set-up workstation, supportive pillow height and the strengthening exercises in your plan all help. These habits are built into your programme so the improvement lasts."
         }
+      ],
+      "causes": [
+        "Long hours on a phone, laptop or desk with poor posture",
+        "Age-related wear of the neck joints (cervical spondylosis)",
+        "Muscle strain from a sleeping position or a sudden movement",
+        "Stress and muscle tension",
+        "Whiplash or another injury"
+      ],
+      "recovery": "Mild cases often settle within a few weeks; long-standing stiffness can take a couple of months.",
+      "red_flags": [
+        "Sudden severe headache or neck stiffness with fever",
+        "Weakness, numbness or loss of coordination in both arms or legs",
+        "Chest pain, or pain spreading to the jaw or left arm",
+        "Neck pain after a fall, accident or other severe injury",
+        "Difficulty speaking, swallowing or seeing"
       ]
     },
     {
@@ -411,7 +479,15 @@
           "q": "When should I see a physiotherapist for back pain?",
           "a": "If your pain lasts more than a couple of weeks, keeps returning, or limits your daily life, an assessment is worthwhile. Early guided care often stops acute pain becoming a chronic problem."
         }
-      ]
+      ],
+      "causes": [
+        "Poor posture and long hours of sitting",
+        "Lifting or bending awkwardly",
+        "Weak core and back muscles",
+        "Inactivity, or a sudden increase in activity",
+        "Age-related changes in the spine, or an earlier injury"
+      ],
+      "recovery": "Sudden episodes often improve in a few weeks; long-standing back pain may need a few months of progressive exercise."
     },
     {
       "title": "Sports Injury Rehabilitation",
@@ -452,6 +528,21 @@
           "q": "What sports injuries do you treat?",
           "a": "The full range, including ankle and knee sprains, hamstring and calf strains, shoulder problems, elbow tendon pain and overuse injuries from running, gym and field sports."
         }
+      ],
+      "causes": [
+        "Sudden twists, falls or collisions",
+        "Overuse and repetitive strain",
+        "Poor warm-up or technique",
+        "Muscle weakness or imbalance",
+        "Returning to sport too quickly after an earlier injury"
+      ],
+      "recovery": "Mild sprains and strains often take a few weeks, and more serious injuries a few months, before a safe return to sport.",
+      "red_flags": [
+        "Severe pain, or being unable to put weight on the limb",
+        "An obvious deformity, or a popping sound with sudden swelling",
+        "A hot, red, swollen limb, or calf pain with swelling",
+        "Numbness, or pale or cold skin below the injury",
+        "Head injury, chest pain or breathlessness during activity"
       ]
     },
     {
@@ -493,6 +584,20 @@
           "q": "Do you follow my surgeon's instructions?",
           "a": "Always. Post-operative rehabilitation must respect the protective phases your surgeon specifies. Your programme is built around those protocols and progressed only when it is safe."
         }
+      ],
+      "causes": [
+        "Muscle weakness and stiffness from reduced movement after surgery",
+        "Swelling and pain around the operated area",
+        "Scar tissue and restricted joint movement",
+        "Loss of balance and confidence when walking or moving"
+      ],
+      "recovery": "Rehabilitation usually runs over several weeks to a few months, guided by your surgeon's protocol.",
+      "red_flags": [
+        "Fever, or redness, heat or discharge at the surgical wound",
+        "Sudden calf pain or swelling, breathlessness or chest pain",
+        "Sudden severe pain or a new deformity at the surgical site",
+        "Numbness, weakness or a colour change in the limb",
+        "Anything your surgeon has asked you to report"
       ]
     },
     {
@@ -534,28 +639,47 @@
           "q": "Can frozen shoulder be treated without injections or surgery?",
           "a": "Most frozen shoulders improve with physiotherapy and time, without surgery. If symptoms are severe, you will be advised when a medical opinion on additional options may be appropriate."
         }
+      ],
+      "causes": [
+        "Inflammation and tightening of the shoulder joint capsule",
+        "Long periods of immobility after an injury, fracture or surgery",
+        "Diabetes and thyroid conditions, which raise the risk",
+        "Age (most often 40–60), or a previous frozen shoulder on the other side",
+        "Often no clear cause at all"
+      ],
+      "recovery": "Frozen shoulder is slow, often many months and sometimes longer, but physiotherapy reduces pain and helps movement return along the way.",
+      "red_flags": [
+        "Chest pain, breathlessness, or pain spreading to the jaw or left arm",
+        "Sudden severe shoulder pain after a fall or injury",
+        "A hot, red, swollen shoulder with fever",
+        "Sudden weakness or loss of feeling in the arm",
+        "Unexplained weight loss with persistent shoulder pain"
       ]
     }
   ],
   "online_consultation": {
     "points": [
-      "One-to-one video assessment",
-      "Talk directly with the doctor",
-      "Discuss your symptoms",
-      "Consultation advice"
+      "One-to-one video call with the physiotherapist",
+      "Discussion of your symptoms, history and reports (MRI, X-ray, prescriptions)",
+      "Clear explanation of the likely cause and recommended next steps",
+      "Guidance on whether you need in-person care, a home visit or a doctor's opinion"
     ],
     "steps": [
       {
-        "title": "Choose your time",
-        "blurb": "Message us on WhatsApp, pick an available time and confirm the consultation fee before you pay."
+        "title": "Describe your symptoms",
+        "blurb": "Tell us what hurts, in your own words."
       },
       {
-        "title": "Meet the doctor",
-        "blurb": "Join your one-to-one video consultation. Discuss your symptoms, concerns and questions."
+        "title": "Pick your slot",
+        "blurb": "Choose an available time and see the fee before paying."
       },
       {
-        "title": "Decide your next step",
-        "blurb": "Discuss the options that suit your concern and decide how you would like to move forward."
+        "title": "Confirm and pay",
+        "blurb": "We confirm your slot and fee on WhatsApp. Once you pay, the video link arrives on WhatsApp."
+      },
+      {
+        "title": "Join the call",
+        "blurb": "Keep your reports handy, wear comfortable clothing and have space to move."
       }
     ],
     "faqs": [
@@ -583,10 +707,103 @@
         "q": "I have a question about a previous payment. What should I do?",
         "a": "Contact the clinic with your booking reference and payment receipt, and ask for a written clarification or a review of your refund request."
       }
+    ],
+    "fee": {
+      "amount": "₹400",
+      "duration": "30 minutes",
+      "region": "India",
+      "international": "International patients: your fee is confirmed on WhatsApp before you pay.",
+      "included": [
+        "A one-to-one video call of 30 minutes",
+        "Discussion of your symptoms, history and reports",
+        "Advice on the likely cause and your next steps"
+      ],
+      "separate": [
+        "A personalised treatment plan",
+        "Exercise videos",
+        "Treatment sessions",
+        "Follow-ups"
+      ],
+      "addon": "Need ongoing care? Ask us on WhatsApp about an online treatment programme."
+    },
+    "honest_note": "Some conditions need a hands-on examination. If that is the case, your physiotherapist will tell you and guide you towards a home visit, a clinic visit or a doctor.",
+    "tips": [
+      "Stable internet connection",
+      "A quiet place with good lighting",
+      "Phone or laptop propped up so your body is visible",
+      "Reports shared with us beforehand",
+      "Comfortable clothing and space to move"
     ]
   },
   "contact": {
-    "intro": "is reachable by phone, email and WhatsApp. Call to ask a question, book an in-clinic visit, or arrange an online video consultation — most enquiries get a same-day reply.",
-    "blurb": "Call, WhatsApp, email, or walk in — most enquiries get a same-day reply, and directions to the clinic are below."
-  }
+    "intro": "is reachable by phone, email and WhatsApp. Call or message us to ask a question, book a clinic visit, request a home visit or arrange an online video consultation — most enquiries get a same-day reply.",
+    "blurb": "Call, WhatsApp, email, or walk in — most enquiries get a same-day reply, and directions to the clinic are below.",
+    "home_visits": "Home visits by appointment. Message us your area on WhatsApp and we will confirm availability, timing and fee.",
+    "home_visit_areas": []
+  },
+  "care_options": [
+    {
+      "title": "Online Consultation",
+      "show_city": false,
+      "blurb": "Talk to your physiotherapist on a video call, share your reports and understand what is causing your pain and what to do next. A 30-minute one-to-one call.",
+      "cta_label": "See how it works",
+      "href": "/online-consultation"
+    },
+    {
+      "title": "Home Physiotherapy",
+      "show_city": true,
+      "blurb": "Professional treatment in the comfort of your home. Ideal for seniors, post-surgery patients, people with limited mobility and busy families.",
+      "cta_label": "Request a home visit",
+      "wa_message": "Hi, I'd like to request a home physiotherapy visit."
+    },
+    {
+      "title": "PT Management Programme",
+      "show_city": false,
+      "blurb": "A structured, goal-based treatment plan with assessment, regular sessions, exercise progression and progress tracking.",
+      "cta_label": "Ask about programmes",
+      "wa_message": "Hi, I'd like to know more about your PT management programmes."
+    }
+  ],
+  "session_flow": [
+    {
+      "title": "First assessment",
+      "blurb": "We listen to your history, examine you and explain the likely cause."
+    },
+    {
+      "title": "Treatment",
+      "blurb": "Hands-on therapy and exercises to ease pain and restore movement."
+    },
+    {
+      "title": "Home exercises",
+      "blurb": "A short programme to do between sessions, so progress continues."
+    },
+    {
+      "title": "Review",
+      "blurb": "We check your progress and adjust the plan as you improve."
+    }
+  ],
+  "red_flags": [
+    "Loss of bladder or bowel control",
+    "Sudden or rapidly worsening leg weakness",
+    "Numbness in the groin or saddle area",
+    "High fever along with back pain",
+    "Severe injury, or chest pain"
+  ],
+  "care_channels": [
+    {
+      "title": "Online",
+      "blurb": "Video consultation from anywhere",
+      "ask": "an online consultation"
+    },
+    {
+      "title": "Home visit",
+      "blurb": "Treatment in the comfort of your home",
+      "ask": "a home visit"
+    },
+    {
+      "title": "Clinic",
+      "blurb": "Hands-on care at the clinic",
+      "ask": "a clinic visit"
+    }
+  ]
 }
